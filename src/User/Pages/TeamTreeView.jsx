@@ -13,19 +13,26 @@ const TeamTreeView = () => {
 
   // Transform API data to match react-d3-tree format
   const transformTreeData = useCallback((apiData) => {
-    if (!apiData?.data?.data || !Array.isArray(apiData.data.data)) {
+    if (!apiData?.binary_tree) {
       return [];
     }
-    const transformNode = (node) => ({
-      name: node.name || "Unknown",
-      attributes: {
-        Username: node.username || "Unknown",
-        Self: `$${node.selfInvestment || 0}`,
-        Team: `$${node.teamInvestment || 0}`,
-      },
-      children: node.children ? node.children.map(transformNode) : [],
-    });
-    return apiData.data.data.map(transformNode);
+    const transformNode = (node) => {
+      if (!node) return null;
+      return {
+        name: node.name || "Unknown",
+        attributes: {
+          Username: node.user_id || "Unknown", // Use user_id as Username
+          Sponsor: node.sponsor_id || "Unknown",
+          Self: `$${node.selfInvestment || 0}`,
+          Team: `$${node.teamInvestment || 0}`,
+        },
+        children: [
+          transformNode(node.left),
+          transformNode(node.right),
+        ].filter(Boolean),
+      };
+    };
+    return [transformNode(apiData.binary_tree)]; // Wrap as array for react-d3-tree
   }, []);
 
   // Fetch team tree data using useQuery
@@ -34,7 +41,7 @@ const TeamTreeView = () => {
     queryFn: async () => {
       const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
       if (!token) throw new Error("No authentication token found. Please log in.");
-      const response = await axios.get(`${appConfig.baseURL}/user/team-tree-view`, {
+      const response = await axios.get(`${appConfig.baseURL}/api/auth/binary-tree`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return transformTreeData(response.data);
@@ -79,15 +86,6 @@ const TeamTreeView = () => {
         onKeyPress={(e) => e.key === "Enter" && toggleNode()}
       >
         <circle r={20} fill="#2298D3" stroke="#1e40af" strokeWidth={2} />
-        {/* <path
-          d="M 0 0 a 15.5 15 0 1 1 30 0 z"
-          fill="#10B981"
-          transform="translate(-7, -28) rotate(15)"
-          stroke="#059669"
-          strokeWidth={1}
-        /> */}
-        {/* <circle cx={5} cy={-33} r={2} fill="#ffffff" stroke="none" /> */}
-        {/* <circle cx={15} cy={-30} r={2} fill="#ffffff" stroke="none" /> */}
         <text
           x={30}
           dy="-10"
@@ -99,7 +97,7 @@ const TeamTreeView = () => {
           strokeWidth={1}
           paintOrder="stroke"
         >
-          {/* {nodeDatum.name || "Unknown"} */}
+          {nodeDatum.name || "Unknown"}
         </text>
         {nodeDatum.attributes && (
           <>
@@ -107,7 +105,7 @@ const TeamTreeView = () => {
               x={30}
               dy="5"
               fontSize={12}
-              fill="#1f1f37"
+              fill="#1f2937"
               stroke="#ffffff"
               strokeWidth={1}
               paintOrder="stroke"
@@ -123,11 +121,22 @@ const TeamTreeView = () => {
               strokeWidth={1}
               paintOrder="stroke"
             >
-              Self: {nodeDatum.attributes.Self || "$0"}
+              Sponsor: {nodeDatum.attributes.Sponsor || "Unknown"}
             </text>
             <text
               x={30}
               dy="35"
+              fontSize={12}
+              fill="#1f2937"
+              stroke="#ffffff"
+              strokeWidth={1}
+              paintOrder="stroke"
+            >
+              Self: {nodeDatum.attributes.Self || "$0"}
+            </text>
+            <text
+              x={30}
+              dy="50"
               fontSize={12}
               fill="#1f2937"
               stroke="#ffffff"
@@ -210,7 +219,6 @@ const TeamTreeView = () => {
           initialDepth={1}
           scaleExtent={{ min: 0.1, max: 2 }}
         />
-
       )}
       {!isLoading && !isError && !isDemoMode && (!displayTreeData || displayTreeData.length === 0) && (
         <div className="absolute inset-0 flex items-center justify-center text-gray-800 text-lg z-10">
