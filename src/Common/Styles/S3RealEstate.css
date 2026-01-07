@@ -157,3 +157,67 @@
     width: 100%;
   }
 }
+
+
+
+/* ================= SCROLL ANIMATION ================= */
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.9s ease;
+}
+
+.scroll-animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Direction helpers */
+.scroll-up {
+  transform: translateY(-40px);
+}
+
+.scroll-down {
+  transform: translateY(40px);
+}
+
+.scroll-up.active,
+.scroll-down.active {
+  transform: translateY(0);
+}
+
+/* Delay helpers */
+.delay-1 {
+  transition-delay: 0.15s;
+}
+
+.delay-2 {
+  transition-delay: 0.3s;
+}
+
+.delay-3 {
+  transition-delay: 0.45s;
+}
+
+/* ================= HOVER POLISH ================= */
+
+/* Feature hover */
+.feature-item {
+  transition: all 0.35s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-6px);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Dashboard hover */
+.dashboard-wrapper img {
+  transition: all 0.45s ease;
+}
+
+.dashboard-wrapper img:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.45);
+}

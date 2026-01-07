@@ -102,7 +102,11 @@ vertical-align: middle;
   margin-bottom: 10px;
 }
 
+
 .footer-menu a {
+  position: relative;
+  transition: color 0.3s ease;
+  
   text-decoration: none;
   font-family: Inter;
     font-weight: 500;
@@ -111,19 +115,66 @@ vertical-align: middle;
   color: #000;
 }
 
+/* underline animation */
+.footer-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #2460F5, #3B1DDA);
+  transition: width 0.3s ease;
+}
+
+.footer-menu a:hover {
+  font-weight: 700;
+  background: linear-gradient(90deg, #2460F5, #3B1DDA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-menu a:hover::after {
+  width: 100%;
+}
+
 .footer-menu a.active {
   font-weight: 600;
+
 }
 
 /* CONTACT */
-.footer-contact p {
+/* .footer-contact p {
   font-family: Inter;
     font-weight: 500;
     font-size: 14px;
     line-height: 130%;
     color: #000000;
   margin-bottom: 10px;
+} */
+
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Inter;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 130%;
+    color: #000000;
+  margin-bottom: 8px;
 }
+
+.footer-icon {
+  color: #000000;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.footer-contact p:hover .footer-icon {
+  color: #3B1DDA;
+}
+
 
 /* BOTTOM BAR */
 .footer-bottom {
@@ -315,4 +366,23 @@ letter-spacing: 0%;
     flex-direction: row;
   }
 
+}
+
+
+
+/* ================= SOCIAL ICON HOVER ================= */
+
+.footer-social span {
+  transition: all 0.35s ease;
+}
+
+.footer-social span:hover {
+  background: linear-gradient(135deg, #2460F5, #3B1DDA);
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.08);
+  /* box-shadow: 0 8px 22px rgba(59, 76, 255, 0.4); */
+}
+
+.footer-social span:hover svg {
+  color: #ffffff;
 }

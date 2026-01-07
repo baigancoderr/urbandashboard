@@ -271,3 +271,59 @@
     font-size: 16px;
   }
 }
+
+
+
+/* ================= SCROLL ANIMATION ================= */
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.scroll-animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Direction helpers */
+.scroll-up {
+  transform: translateY(-40px);
+}
+
+.scroll-down {
+  transform: translateY(40px);
+}
+
+.scroll-up.active,
+.scroll-down.active {
+  transform: translateY(0);
+}
+
+/* ================= BUTTON HOVER POLISH ================= */
+
+.find-btn,
+.wht-btn {
+  transition: all 0.35s ease;
+}
+
+.find-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 10px 26px rgba(0, 0, 0, 0.15);
+}
+
+.wht-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 14px 32px rgba(36, 96, 245, 0.45);
+}
+
+/* SEARCH BUTTON HOVER */
+.search-btn {
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(36, 96, 245, 0.45);
+}

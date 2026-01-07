@@ -2,6 +2,7 @@ import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Header from '../Directives/Header'
 import S1Hero from '../Components/S1Hero'
+import About from "../Components/About"
 import S2Whychoose from '../Components/S2WhyChoose'
 import S3RealEstate from '../Components/S3RealEstate'
 import S4HowItWork from '../Components/S4HowItWork'
@@ -40,6 +41,7 @@ function HomePage() {
 
       <Header /> 
       <S1Hero />
+      <About />
       <S2Whychoose />
       <S3RealEstate />
       <S4HowItWork />

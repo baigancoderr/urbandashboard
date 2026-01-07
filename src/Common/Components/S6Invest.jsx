@@ -1,6 +1,7 @@
 import "../Styles/S6Invest.css";
 import buildingImg from "../assets/invest.png";
 import { BsArrowUpRightCircleFill } from "react-icons/bs";
+import { Link } from "react-router-dom";
 
 export default function InvestNow() {
   return (
@@ -40,9 +41,15 @@ export default function InvestNow() {
         <div className="invest-image">
           <img src={buildingImg} alt="Building" />
 
-          <button className="invest-now-btn">
+          <Link to="/user/signup">
+            <button className="invest-now-btn">
+              INVEST NOW <BsArrowUpRightCircleFill />
+            </button>
+          </Link>
+
+          {/* <button className="invest-now-btn">
             INVEST NOW <BsArrowUpRightCircleFill />
-          </button>
+          </button> */}
         </div>
 
         {/* Right Text */}

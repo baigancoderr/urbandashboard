@@ -276,4 +276,55 @@
 
 
 
+/* ================= SCROLL ANIMATION ================= */
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.9s ease;
+}
+
+.scroll-animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-up {
+  transform: translateY(-40px);
+}
+
+.scroll-up.active {
+  transform: translateY(0);
+}
+
+/* Delay helpers */
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.6s; }
+.delay-5 { transition-delay: 0.75s; }
+.delay-6 { transition-delay: 0.9s; }
+.delay-7 { transition-delay: 1.05s; }
+
+/* ================= HOVER EFFECT ================= */
+
+/* Graph hover focus */
+.tokenomics-graph img {
+  transition: all 0.45s ease;
+}
+
+
+/* Info box hover */
+.info-box {
+  transition: all 0.35s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-6px);
+}
+
+/* Right value glow on hover */
+.info-box:hover .right-v {
+  box-shadow: inset 0 0 18px rgba(36, 96, 245, 0.85);
+}
 

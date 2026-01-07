@@ -118,6 +118,12 @@ z-index: 5;
   box-shadow: 0 8px 22px rgba(59, 76, 255, 0.4);
 }
 
+.invest-now-btn:hover {
+  background: linear-gradient(90deg, #3B1DDA 0%, #2460F5 100%);
+  box-shadow: 0 12px 30px rgba(59, 76, 255, 0.6);
+  transform: translateY(-2px);
+}
+
 /* RIGHT TEXT */
 .invest-right-text {
   position: absolute;
@@ -316,3 +322,6 @@ z-index: 5;
     font-size: 14px;
   }
 }
+
+
+

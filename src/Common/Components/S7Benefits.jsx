@@ -1,25 +1,51 @@
+import { useEffect } from "react";
 import "../Styles/S7Benefits.css";
 import bgImage from "../assets/benefits-bg.png";
-import { FaShieldAlt, FaFolderOpen, FaCreditCard } from "react-icons/fa";
 import { RiSecurePaymentFill } from "react-icons/ri";
-import secu from '../assets/benefits/1.png'
-import port from '../assets/benefits/2.png'
+import secu from "../assets/benefits/1.png";
+import port from "../assets/benefits/2.png";
 
 export default function Benefits() {
+
+  /* ================= SCROLL ANIMATION ================= */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          } else {
+            entry.target.classList.remove("active");
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    document
+      .querySelectorAll(".scroll-animate")
+      .forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="benefits-section">
-      <h2 className="benefits-title">Benefits For Everyone</h2>
+    <section className="benefits-section scroll-animate">
+
+      <h2 className="benefits-title scroll-animate scroll-up">
+        Benefits For Everyone
+      </h2>
 
       <div
-        className="benefits-wrapper"
+        className="benefits-wrapper scroll-animate scroll-up delay-1"
         style={{ backgroundImage: `url(${bgImage})` }}
       >
         <div className="benefits-cards">
 
           {/* Card 1 */}
-          <div className="benefit-card">
+          <div className="benefit-card scroll-animate scroll-up delay-2">
             <span className="benefit-icon">
-              <img src={secu} alt="" />
+              <img src={secu} alt="Security" />
             </span>
             <h3>Security</h3>
             <p>
@@ -29,10 +55,9 @@ export default function Benefits() {
           </div>
 
           {/* Card 2 */}
-          <div className="benefit-card">
+          <div className="benefit-card scroll-animate scroll-up delay-3">
             <span className="benefit-icon">
-                <img src={port} alt="" />
-              {/* <FaFolderOpen /> */}
+              <img src={port} alt="Portfolio" />
             </span>
             <h3>Diversification<br />of Your Portfolio</h3>
             <p>
@@ -43,7 +68,7 @@ export default function Benefits() {
           </div>
 
           {/* Card 3 */}
-          <div className="benefit-card">
+          <div className="benefit-card scroll-animate scroll-up delay-4">
             <span className="benefit-icon">
               <RiSecurePaymentFill />
             </span>

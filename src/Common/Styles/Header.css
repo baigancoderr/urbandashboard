@@ -1,5 +1,7 @@
 /* ================= HEADER ================= */
-
+html {
+  scroll-behavior: smooth;
+}
 .header {
   display: flex;
   align-items: center;
@@ -60,10 +62,10 @@
   text-align: center;
   color: #5A5A5A;
   padding: 5px 5px;
+  cursor: pointer;
 }
 
-.nav-menu ul li a.active,
-.nav-menu ul li a:hover {
+.nav-menu ul li a.active {
   font-weight: 600;
   font-size: 12px;
   color: #255BF3;
@@ -71,6 +73,21 @@
   border-radius: 17px;
   padding: 5px 12px;
 }
+
+/* HOVER MENU (LIGHT EFFECT ONLY) */
+.nav-menu ul li a:hover {
+  color: #255BF3;
+}
+
+/* .nav-menu ul li a.active,
+.nav-menu ul li a:hover {
+  font-weight: 600;
+  font-size: 12px;
+  color: #255BF3;
+  border: 0.5px solid #255BF3;
+  border-radius: 17px;
+  padding: 5px 12px;
+} */
 
 /* ================= AUTH BUTTONS ================= */
 
@@ -191,11 +208,11 @@
     width: 119px;
   }
   .nav-menu ul {
-    gap: 12px;
+    gap: 10px;
   }
 }
 
-@media (max-width: 840px) {
+/* @media (max-width: 840px) {
   .header {
     padding: 1rem 1.5rem;
   }
@@ -203,9 +220,9 @@
   .signup-btn {
     width: 108px;
   }
-}
+} */
 
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
   .header {
     padding: 8px 15px;
     justify-content: space-between;
@@ -220,6 +237,9 @@
     width: 100%;
     background: #ffffff;
     z-index: 50;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
   }
 
   .nav-menu.open {
@@ -231,6 +251,7 @@
     flex-direction: column;
     padding: 10px;
     background: transparent;
+     align-items: center;
   }
 
   .nav-menu ul::before {
@@ -241,6 +262,8 @@
     padding: 15px 0;
     margin: 0 20px;
     border: 1px solid #255BF3;
+    width: 90%;
+    text-align: center;
   }
 
   .auth-btns {

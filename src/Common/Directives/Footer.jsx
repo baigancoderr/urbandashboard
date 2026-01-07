@@ -1,7 +1,7 @@
 import "../Styles/Footer.css";
 import { Link } from "react-router-dom";
-import logo from "../assets/foo-logo.png";
-
+import logo from "../assets/logo/Urban RWA Token/Urban RWA Token logo 3.png";
+import { FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { FaXTwitter, FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { RiTelegram2Line } from "react-icons/ri";
 
@@ -38,24 +38,35 @@ export default function Footer() {
           {/* Menu */}
           <ul className="footer-menu">
             <li><Link to="/" end>Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/?=about">About Us</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/terms-and-conditions">Terms and Condition</Link></li>
           </ul>
 
           {/* Contact */}
+
           <div className="footer-contact">
+            <p>
+              <FaPhoneAlt className="footer-icon" />
+              +995 51000 2291
+            </p>
+            <p>
+              <FaEnvelope className="footer-icon" />
+              info@urbanrwa.io
+            </p>
+          </div>
+          {/* <div className="footer-contact">
             <p>+995 51000 2291</p>
             <p>info@urbanrwa.io</p>
-          </div>
+          </div> */}
 
         </div>
       </div>
 
       {/* Bottom Bar */}
       <div className="footer-bottom border-top-gradient">
-        <span>©2025 URBAN RWA. All rights reserved</span>
+        <span>©2026 URBAN RWA. All rights reserved</span>
         <div>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/terms">Terms of Use</Link>

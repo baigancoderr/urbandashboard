@@ -121,3 +121,62 @@ line-height: 160%;
     font-size: 16px;
   }
 }
+/* ================= SCROLL ANIMATION ================= */
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.scroll-animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-up {
+  transform: translateY(-30px);
+}
+
+.scroll-up.active {
+  transform: translateY(0);
+}
+
+/* Delay helpers */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ================= FAQ HOVER ================= */
+
+.faq-item {
+  transition: all 0.35s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= SMOOTH ACCORDION ================= */
+
+.faq-answer-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.45s ease;
+}
+
+.faq-answer-wrapper.open {
+  max-height: 300px;
+}
+
+/* Icon rotate */
+.faq-icon svg {
+  transition: transform 0.35s ease;
+}
+
+.faq-item.active .faq-icon svg {
+  transform: rotate(180deg);
+}

@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { IoSearchSharp } from "react-icons/io5";
 import "../Styles/S1Hero.css";
-import { Link } from 'react-router-dom';
-
+import { Link } from "react-router-dom";
 
 const locations = ["New York", "California", "Texas", "Florida", "Georgia", "Nevada"];
 const propertyTypes = ["Villa", "Apartment", "Bungalow", "Penthouse", "Studio", "Duplex"];
@@ -22,47 +21,49 @@ export default function Hero() {
     setOpen(null);
   };
 
+  /* ================= SCROLL ANIMATION ================= */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document
+      .querySelectorAll(".scroll-animate")
+      .forEach((el) => observer.observe(el));
+  }, []);
 
   return (
-    <>
-       <section className="hero ">
-      {/* LEFT */}
-
-      <div className="hero-up">
-        <h2 className="h2-hero">Bridging <span>Real Estate</span> with Compliant Web3 Solutions</h2>
+    <section className="hero scroll-animate">
+      {/* TOP CONTENT */}
+      <div className="hero-up scroll-animate scroll-up">
+        <h2 className="h2-hero">
+          Bridging <span>Real Estate</span> with Compliant Web3 Solutions
+        </h2>
 
         <div className="buttons">
-             <Link
-                to="/" className ="find-btn">
+          <Link to="/" className="find-btn">
             Find Properties
           </Link>
-           <Link
-                to="https://urbanrwa.gitbook.io/urbanrwa-docs/" target="blank" className ="wht-btn">
+
+          <Link
+            to="https://urbanrwa.gitbook.io/urbanrwa-docs/"
+            target="blank"
+            className="wht-btn"
+          >
             Whitepaper
           </Link>
         </div>
       </div>
 
-
-      {/* <div className="hero-left">
-        <h2 className="hero-h2">
-          Bridging Real Estate with Compliant Web3 Solutions
-        </h2>
-        <p className="hero-p">
-          UrbanRWA is a Real-World Asset (RWA) enablement platform
-          revolutionizing how global real estate operations function.
-        </p>
-        <button className="primary-btn">Find Properties</button>
-      </div>
-
-      <div className="hero-right">
-        <div className="single-property">
-          <img src={heroImg} alt="Property" />
-        </div>
-      </div> */}
-
       {/* SEARCH BAR */}
-      <div className="search-bar-main">
+      <div className="search-bar-main scroll-animate scroll-down">
         <div className="search-bar">
 
           {/* LOCATION */}
@@ -142,14 +143,13 @@ export default function Hero() {
 
           <div className="divider"></div>
 
-          {/* SEARCH BUTTON */}
           <button className="search-btn">
             <IoSearchSharp />
           </button>
         </div>
       </div>
     </section>
-    </>
   );
 }
+
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaArrowDownLong, FaArrowUpLong } from "react-icons/fa6";
 import "../Styles/S8Faqs.css";
 
@@ -37,15 +37,42 @@ export default function FAQ() {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
+  /* ================= SCROLL ANIMATION ================= */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          } else {
+            entry.target.classList.remove("active");
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    document
+      .querySelectorAll(".scroll-animate")
+      .forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="faq-section">
-      <h2 className="faq-title">Frequently Asked Questions</h2>
+    <section id="faq" className="faq-section scroll-animate">
+
+      <h2 className="faq-title scroll-animate scroll-up">
+        Frequently Asked Questions
+      </h2>
 
       <div className="faq-container">
         {faqData.map((item, index) => (
           <div
             key={index}
-            className={`faq-item ${activeIndex === index ? "active" : ""}`}
+            className={`faq-item scroll-animate scroll-up delay-${index + 1} ${
+              activeIndex === index ? "active" : ""
+            }`}
             onClick={() => toggleFAQ(index)}
           >
             <div className="faq-left-bar"></div>
@@ -54,13 +81,21 @@ export default function FAQ() {
               <div className="faq-question">
                 <h4>{item.question}</h4>
                 <span className="faq-icon">
-                    {activeIndex === index ? <FaArrowUpLong /> : <FaArrowDownLong />}
+                  {activeIndex === index ? (
+                    <FaArrowUpLong />
+                  ) : (
+                    <FaArrowDownLong />
+                  )}
                 </span>
               </div>
 
-              {activeIndex === index && (
+              <div
+                className={`faq-answer-wrapper ${
+                  activeIndex === index ? "open" : ""
+                }`}
+              >
                 <p className="faq-answer">{item.answer}</p>
-              )}
+              </div>
             </div>
           </div>
         ))}

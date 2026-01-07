@@ -1,20 +1,45 @@
+import { useEffect } from "react";
 import "../Styles/S5Tokenization.css";
-import bgImage from "../assets/token-bg.jpg"; 
+import bgImage from "../assets/token-bg.jpg";
 
 export default function TokenizationProcess() {
+
+  /* ================= SCROLL ANIMATION ================= */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          } else {
+            entry.target.classList.remove("active");
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    document
+      .querySelectorAll(".scroll-animate")
+      .forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      className="token-section"
+      className="token-section scroll-animate"
       style={{ backgroundImage: `url(${bgImage})` }}
     >
       <div className="overlay">
-        <h2 className="token-heading">
+
+        <h2 className="token-heading scroll-animate scroll-up">
           HOW DOES TOKENIZATION WORK?
         </h2>
 
         <div className="token-cards">
 
-          <div className="token-card">
+          <div className="token-card scroll-animate scroll-up delay-1">
             <h3>The Tokenization Process</h3>
             <span className="divider-tok"></span>
             <p>
@@ -26,7 +51,7 @@ export default function TokenizationProcess() {
             </p>
           </div>
 
-          <div className="token-card">
+          <div className="token-card scroll-animate scroll-up delay-2">
             <h3>Income Generation Through Token Ownership</h3>
             <span className="divider-tok"></span>
             <p>
@@ -38,7 +63,7 @@ export default function TokenizationProcess() {
             </p>
           </div>
 
-          <div className="token-card">
+          <div className="token-card scroll-animate scroll-up delay-3">
             <h3>Secondary Market Trading For Profit</h3>
             <span className="divider-tok"></span>
             <p>
