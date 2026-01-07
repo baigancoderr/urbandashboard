@@ -100,7 +100,7 @@
 
 /* ============ RESPONSIVE ============ */
 
-@media (max-width: 1024px) {
+@media (max-width: 1129px) {
   .how-grid {
     grid-template-columns: repeat(2, minmax(260px, 1fr));
     justify-content: center;
