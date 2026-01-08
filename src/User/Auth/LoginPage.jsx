@@ -162,7 +162,7 @@ const LoginPage = () => {
                 onChange={(e) => setDemoMode(e.target.checked)}
                 className="w-5 h-5 mt-0.5 accent-blue-600 cursor-pointer"
               />
-              <div className="flex-1">
+              {/* <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">🚀</span>
                   <p className="text-blue-600 font-bold text-sm">Demo Mode Login</p>
@@ -171,7 +171,7 @@ const LoginPage = () => {
                   Enable this to login without server connection. Perfect for UI/UX testing.
                   No API calls will be made and dummy data will be displayed.
                 </p>
-              </div>
+              </div> */}
             </label>
           </div>
 
