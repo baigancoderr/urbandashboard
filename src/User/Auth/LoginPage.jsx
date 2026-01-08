@@ -154,7 +154,7 @@ const LoginPage = () => {
           </p>
 
           {/* Demo Mode Option */}
-          <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-500/30 rounded-xl">
+          {/* <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-500/30 rounded-xl">
             <label className="flex items-start gap-3 cursor-pointer group">
               <input
                 type="checkbox"
@@ -162,7 +162,7 @@ const LoginPage = () => {
                 onChange={(e) => setDemoMode(e.target.checked)}
                 className="w-5 h-5 mt-0.5 accent-blue-600 cursor-pointer"
               />
-              {/* <div className="flex-1">
+              <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">🚀</span>
                   <p className="text-blue-600 font-bold text-sm">Demo Mode Login</p>
@@ -171,9 +171,9 @@ const LoginPage = () => {
                   Enable this to login without server connection. Perfect for UI/UX testing.
                   No API calls will be made and dummy data will be displayed.
                 </p>
-              </div> */}
+              </div>
             </label>
-          </div>
+          </div> */}
 
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
             <div>
