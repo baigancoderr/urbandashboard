@@ -41,6 +41,7 @@ const Dashboard = () => {
 
   // Default dashboard data to prevent undefined access
   const defaultDashboardData = {
+    firstName: "Loading...",
     userName: "Loading...",
     referralCode: "N/A",
     walletAddress: "",
@@ -114,9 +115,11 @@ const Dashboard = () => {
         data.data.referralCode || "N/A"
       }`;
       return {
+        firstName: data.data.firstName || "User",
         userName: data.data.userName || "Unknown User",
         referralCode: data.data.referralCode || "N/A",
         walletAddress: data.data.walletAddress || "",
+        userRank: data.data.userRank || "N/A",
         wallets: {
           myWallet: data.data.wallets?.myWallet
             ? `${Number(
@@ -313,7 +316,7 @@ const Dashboard = () => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <h1 className="text-2xl uppercase text-blue-700 font-bold">
-            Welcome, {dashboardData.userName}! Have a nice day!
+            Welcome, {dashboardData.firstName}! Have a nice day!
           </h1>
         </div>
         <div className="flex items-center gap-4">
@@ -338,7 +341,7 @@ const Dashboard = () => {
               </span>
             </div>
             <span className="text-sm">
-              {dashboardData.userName} ({dashboardData.referralCode})
+              {dashboardData.userName} ({dashboardData.userRank})
             </span>
           </div>
         </div>
@@ -869,7 +872,7 @@ const Dashboard = () => {
             LEVEL ACHIEVEMENT
           </h3>
           <div className="text-yellow-500 font-bold mb-2">
-            {dashboardData.wallets?.latestLevelRank || "N/A"}
+            {dashboardData.userRank || "N/A"}
           </div>
           <button
             className="bg-secondary hover:bg-blue-700 text-white py-2 px-4 rounded text-sm"

@@ -22,10 +22,10 @@ const TeamTreeView = () => {
     const transformNode = (node) => {
       if (!node) return null;
       return {
-        name: node.name || "Unknown",
+        name: node.username || "Unknown",
         attributes: {
-          Username: node.username || "Unknown",
-          Sponsor: node.sponsor_id || "Unknown", // Fallback to "Unknown" if not present
+          // Username: node.username || "Unknown",
+          Sponsor: node.sponsorId || "Unknown", // Fallback to "Unknown" if not present
           Self: `$${node.selfInvestment || 0}`,
           Team: `$${node.teamInvestment || 0}`,
         },
@@ -102,17 +102,7 @@ const TeamTreeView = () => {
         </text>
         {nodeDatum.attributes && (
           <>
-            <text
-              x={30}
-              dy="5"
-              fontSize={12}
-              fill="#1f2937"
-              stroke="#ffffff"
-              strokeWidth={1}
-              paintOrder="stroke"
-            >
-              Username: {nodeDatum.attributes.Username || "Unknown"}
-            </text>
+            
             <text
               x={30}
               dy="20"
@@ -147,6 +137,18 @@ const TeamTreeView = () => {
               Team: {nodeDatum.attributes.Team || "$0"}
             </text>
           </>
+        )}
+        {nodeDatum.children && nodeDatum.children.length > 0 && (
+          <text
+            x={0}
+            y={30}
+            fontSize={20}
+            textAnchor="middle"
+            fill="#1e40af"
+            style={{ cursor: "pointer" }}
+          >
+            {nodeDatum._collapsed ? "▶" : "▼"}
+          </text>
         )}
       </g>
     ),

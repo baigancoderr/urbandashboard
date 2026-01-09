@@ -101,10 +101,12 @@ const VerifyUserPage = () => {
       toast.success(result.message || successMessage);
 
       // Store token in localStorage
-      if (result.token) {
-        localStorage.setItem("token", result.token);
-        localStorage.setItem("authToken", result.token); // Keep for compatibility
+       const { token } = response.data; // Adjust based on your API response
+      if (token) {
+        const storage = localStorage.getItem("rememberMe") === "true" ? localStorage : sessionStorage;
+        storage.setItem("authToken", token);
       }
+
 
       setTimeout(() => navigate("/user/dashboard", { replace: true }), 1000);
     } catch (error) {
