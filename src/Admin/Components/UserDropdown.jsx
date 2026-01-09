@@ -4,8 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { adminApi } from "../Service/adminApi";
 import { toast } from "react-toastify";
 import { FaUser, FaSignOutAlt, FaChevronDown, FaEye, FaEyeSlash } from "react-icons/fa";
-import EMicon from "../../assets/adminImages/Logo/icon1.png";
-import logo from "../../assets/adminImages/Logo/logo_main.png";
+import EMicon from "../../assets/userImages/Logo/icon2.png";
+import logo from "../../assets/userImages/Logo/logo_lght.png";
 
 const UserDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);

@@ -7,7 +7,7 @@ import { useSidebar } from "../../Contexts/SidebarContext";
 // import NotificationDropdown from "../components/header/NotificationDropdown";
 import UserDropdown from "../UserDropdown";
 
-import logo from '../../../assets/adminImages/Logo/logo_main.png'
+import logo from '../../../assets/userImages/Logo/logo_lght.png'
 
 const TopNav = () => {
   const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);

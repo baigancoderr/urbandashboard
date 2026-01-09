@@ -38,7 +38,6 @@ import { getDemoData } from "../Data/demoData";
 const Dashboard = () => {
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
-  const { isDemoMode } = useDemoMode();
 
   // Default dashboard data to prevent undefined access
   const defaultDashboardData = {
@@ -53,7 +52,6 @@ const Dashboard = () => {
       referralWallet: "$0.00",
       totalInvestment: "$0.00",
       totalWalletBalance: "$0.00",
-      latestLevelRank: "N/A",
     },
     profitTracker: {
       investment: "$0.00",
@@ -70,9 +68,6 @@ const Dashboard = () => {
       roiIncome: "$0.00",
       levelIncome: "$0.00",
       bonusIncome: "$0.00",
-      totalLevelRewards: "$0.00",
-      dailyIncome: "$0.00",
-      monthlyIncome: "$0.00",
     },
     transactions: {
       totalEarning: "$0.00",
@@ -88,16 +83,6 @@ const Dashboard = () => {
     },
     referralLink: "N/A",
     userEmail: "N/A",
-    user: {
-      binary_daily_cap: 0,
-      country: "N/A",
-      first_name: "Unknown",
-      last_name: "User",
-      rank: "N/A",
-      sponsor_id: "N/A",
-      user_id: "N/A",
-      verified: false,
-    },
   };
 
   const {
@@ -114,7 +99,7 @@ const Dashboard = () => {
       if (!token) {
         throw new Error("No authentication token found. Please log in.");
       }
-      const response = await fetch(`${appConfig.baseURL}/api/auth/dashboard`, {
+      const response = await fetch(`${appConfig.baseURL}/user/dashboard`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) {
@@ -123,149 +108,140 @@ const Dashboard = () => {
         }
         throw new Error("Failed to load dashboard data.");
       }
+      
       const data = await response.json();
-      const referralLink = data.referral_link || "N/A";
-      const referralCode = referralLink.split('referral=')[1] || data.user.user_id || "N/A";
+      const referralLink = `${appConfig.frontendURL}/user/signup?referral=${
+        data.data.referralCode || "N/A"
+      }`;
       return {
-        userName: `${data.user?.first_name || "Unknown"} ${data.user?.last_name || "User"}`,
-        referralCode,
-        walletAddress: data.walletAddress || "",
+        userName: data.data.userName || "Unknown User",
+        referralCode: data.data.referralCode || "N/A",
+        walletAddress: data.data.walletAddress || "",
         wallets: {
-          myWallet: data.wallets?.myWallet
+          myWallet: data.data.wallets?.myWallet
             ? `${Number(
-              data.wallets.myWallet.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.myWallet.replace("$", "")
+              ).toLocaleString()}`
             : "0.00",
-          depositWallet: data.wallets?.depositWallet
+          depositWallet: data.data.wallets?.depositWallet
             ? `${Number(
-              data.wallets.depositWallet.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.depositWallet.replace("$", "")
+              ).toLocaleString()}`
             : "0.00",
-          referralWallet: data.wallets?.referralWallet
+          referralWallet: data.data.wallets?.referralWallet
             ? `${Number(
-              data.wallets.referralWallet.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.referralWallet.replace("$", "")
+              ).toLocaleString()}`
             : "0.00",
-          principleWallet: data.wallets?.principleWallet
+          principleWallet: data.data.wallets?.principalWallet
             ? `${Number(
-              data.wallets.principleWallet.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.principalWallet.replace("$", "")
+              ).toLocaleString()}`
             : "0.00",
-          emgtWallet: data.wallets?.emgtWallet
-            ? `${Number(data.wallets.emgtWallet)}`
+          emgtWallet: data.data.wallets?.emgtWallet
+            ? `${Number(data.data.wallets.emgtWallet)}`
             : "0.00",
-          totalInvestment: data.wallets?.totalInvestment
+          totalInvestment: data.data.wallets?.totalInvestment
             ? `${Number(
-              data.wallets.totalInvestment.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.totalInvestment.replace("$", "")
+              ).toLocaleString()}`
             : "0.00",
-          latestLevelRank: data.user?.rank || data.wallets?.latestLevelRank || "N/A",
-          totalWalletBalance: data.wallets?.totalWalletBalance
+          latestLevelRank: data.data.wallets?.latestLevelRank || "N/A",
+          totalWalletBalance: data.data.wallets?.totalWalletBalance
             ? `${Number(
-              data.wallets.totalWalletBalance.replace("$", "")
-            ).toLocaleString()}`
+                data.data.wallets.totalWalletBalance.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
         },
         profitTracker: {
-          investment: data.profitTracker?.investment
+          investment: data.data.profitTracker?.investment
             ? `${Number(
-              data.profitTracker.investment.replace("$", "")
-            ).toLocaleString()}`
+                data.data.profitTracker.investment.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          earning: data.profitTracker?.earning
+          earning: data.data.profitTracker?.earning
             ? `${Number(
-              data.profitTracker.earning.replace("$", "")
-            ).toLocaleString()}`
+                data.data.profitTracker.earning.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          earningWithoutCap: data.profitTracker?.earningWithoutCap
+          earningWithoutCap: data.data.profitTracker?.earningWithoutCap
             ? `${Number(
-              data.profitTracker.earningWithoutCap.replace("$", "")
-            ).toLocaleString()}`
+                data.data.profitTracker.earningWithoutCap.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          earningTimes: data.profitTracker?.earningTimes || "0X",
-
+          earningTimes: data.data.profitTracker?.earningTimes || "0X",
+          
         },
         teamBusiness: {
-          directBusiness: data.teamBusiness?.directBusiness
+          directBusiness: data.data.teamBusiness?.directBusiness
             ? `$${Number(
-              data.teamBusiness.directBusiness.replace("$", "")
-            ).toLocaleString()}`
+                data.data.teamBusiness.directBusiness.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          totalTeamBusiness: data.teamBusiness?.totalTeamBusiness
+          totalTeamBusiness: data.data.teamBusiness?.totalTeamBusiness
             ? `$${Number(
-              data.teamBusiness.totalTeamBusiness.replace("$", "")
-            ).toLocaleString()}`
+                data.data.teamBusiness.totalTeamBusiness.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          todayTeamBusiness: data.teamBusiness?.todayTeamBusiness
+          todayTeamBusiness: data.data.teamBusiness?.todayTeamBusiness
             ? `$${Number(
-              data.teamBusiness.todayTeamBusiness.replace("$", "")
-            ).toLocaleString()}`
+                data.data.teamBusiness.todayTeamBusiness.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
         },
         incomes: {
-          roiIncome: data.incomes?.roiIncome
+          roiIncome: data.data.incomes?.roiIncome
             ? `$${Number(
-              data.incomes.roiIncome.replace("$", "")
-            ).toLocaleString()}`
+                data.data.incomes.roiIncome.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          levelIncome: data.incomes?.referralIncome
+          levelIncome: data.data.incomes?.referralIncome
             ? `$${Number(
-              data.incomes.referralIncome.replace("$", "")
-            ).toLocaleString()}`
+                data.data.incomes.referralIncome.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          totalLevelRewards: data.incomes?.totalLevelRewards
+          totalLevelRewards: data.data.incomes?.totalLevelRewards
             ? `$${Number(
-              data.incomes.totalLevelRewards.replace("$", "")
-            ).toLocaleString()}`
+                data.data.incomes.totalLevelRewards.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          dailyIncome: data.incomes?.dailyIncome
+          dailyIncome: data.data.incomes?.dailyIncome
             ? `$${Number(
-              data.incomes.dailyIncome.replace("$", "")
-            ).toLocaleString()}`
+                data.data.incomes.dailyIncome.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          monthlyIncome: data.incomes?.monthlyIncome
+          monthlyIncome: data.data.incomes?.monthlyIncome
             ? `$${Number(
-              data.incomes.monthlyIncome.replace("$", "")
-            ).toLocaleString()}`
+                data.data.incomes.monthlyIncome.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
         },
         transactions: {
-          totalEarning: data.transactions?.totalEarning
+          totalEarning: data.data.transactions?.totalEarning
             ? `$${Number(
-              data.transactions.totalEarning.replace("$", "")
-            ).toLocaleString()}`
+                data.data.transactions.totalEarning.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
-          totalWithdraw: data.transactions?.totalWithdraw
+          totalWithdraw: data.data.transactions?.totalWithdraw
             ? `${Number(
-              data.transactions.totalWithdraw.replace("$", "")
-            ).toLocaleString()}`
+                data.data.transactions.totalWithdraw.replace("$", "")
+              ).toLocaleString()}`
             : "$0.00",
         },
         teamStats: {
-          totalTeam: data.teamStats?.totalTeam || 0,
-          myDirect: data.teamStats?.myDirect || 0,
-          indirect: data.teamStats?.indirect || 0,
+          totalTeam: data.data.teamStats?.totalTeam || 0,
+          myDirect: data.data.teamStats?.myDirect || 0,
+          indirect: data.data.teamStats?.indirect || 0,
         },
         tokenOverview: {
-          price: data.tokenOverview?.price || "N/A",
+          price: data.data.tokenOverview?.price || "N/A",
         },
         referralLink,
-        userEmail: data.user?.email || "N/A",
-        user: {
-          binary_daily_cap: data.user?.binary_daily_cap || 0,
-          country: data.user?.country || "N/A",
-          first_name: data.user?.first_name || "Unknown",
-          last_name: data.user?.last_name || "User",
-          rank: data.user?.rank || "N/A",
-          sponsor_id: data.user?.sponsor_id || "N/A",
-          user_id: data.user?.user_id || "N/A",
-          verified: data.user?.verified || false,
-        },
+        userEmail: data.data.userEmail || "N/A",
       };
     },
     refetchOnWindowFocus: false,
     staleTime: 5 * 60 * 1000,
-    enabled: !isDemoMode, // Disable API call in demo mode
     onError: (err) => {
       if (err.message.includes("Invalid token")) {
         navigate("/user/login");
@@ -273,14 +249,10 @@ const Dashboard = () => {
     },
   });
 
-  // Use demo data if demo mode is active, otherwise use API data
-  const displayData = isDemoMode ? getDemoData("dashboard") : dashboardData;
+  console.log("Dashboard Data:", dashboardData);
 
   const handleCopy = () => {
-    const linkToCopy = isDemoMode
-      ? `${appConfig.frontendURL}/user/signup?referral=DEMO2026`
-      : dashboardData.referralLink;
-    navigator.clipboard.writeText(linkToCopy);
+    navigator.clipboard.writeText(dashboardData.referralLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -291,17 +263,17 @@ const Dashboard = () => {
       [
         "Investment",
         parseFloat(
-          displayData.profitTracker?.investment?.replace("$", "") || "0"
+          dashboardData.profitTracker?.investment?.replace("$", "") || "0"
         ) || 0,
       ],
       [
         "Earning",
         parseFloat(
-          displayData.profitTracker?.earning?.replace("$", "") || "0"
+          dashboardData.profitTracker?.earning?.replace("$", "") || "0"
         ) || 0,
       ],
     ],
-    [displayData.profitTracker]
+    [dashboardData.profitTracker]
   );
 
   const options = {
@@ -319,7 +291,7 @@ const Dashboard = () => {
 
 
   // Parse earningTimes for button condition
-  const earningTimes = displayData.profitTracker?.earningTimes || "0X";
+  const earningTimes = dashboardData.profitTracker.earningTimes;
   const parsedEarningTimes = typeof earningTimes === "string"
     ? parseFloat(earningTimes.replace("X", ""))
     : parseFloat(earningTimes);
@@ -341,7 +313,7 @@ const Dashboard = () => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <h1 className="text-2xl uppercase text-blue-700 font-bold">
-            Welcome, {displayData?.userName}! Have a nice day!
+            Welcome, {dashboardData.userName}! Have a nice day!
           </h1>
         </div>
         <div className="flex items-center gap-4">
@@ -359,14 +331,14 @@ const Dashboard = () => {
           <div className="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-lg">
             <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
               <span className="text-sm font-bold">
-                {displayData.userName
+                {dashboardData.userName
                   .split(" ")
                   .map((n) => n[0])
                   .join("")}
               </span>
             </div>
             <span className="text-sm">
-              {displayData.userName} ({displayData.referralCode})
+              {dashboardData.userName} ({dashboardData.referralCode})
             </span>
           </div>
         </div>
@@ -380,39 +352,39 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="flex justify-between">
             <span className="">First Name</span>
-            <span className="font-bold">{displayData.user?.first_name || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.first_name || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Last Name</span>
-            <span className="font-bold">{displayData.user?.last_name || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.last_name || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Email</span>
-            <span className="font-bold">{displayData.userEmail || "N/A"}</span>
+            <span className="font-bold">{dashboardData.userEmail || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Country</span>
-            <span className="font-bold">{displayData.user?.country || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.country || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">User ID</span>
-            <span className="font-bold">{displayData.user?.user_id || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.user_id || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Sponsor ID</span>
-            <span className="font-bold">{displayData.user?.sponsor_id || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.sponsor_id || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Rank</span>
-            <span className="font-bold">{displayData.user?.rank || "N/A"}</span>
+            <span className="font-bold">{dashboardData.user?.rank || "N/A"}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Binary Daily Cap</span>
-            <span className="font-bold">{displayData.user?.binary_daily_cap || 0}</span>
+            <span className="font-bold">{dashboardData.user?.binary_daily_cap || 0}</span>
           </div>
           <div className="flex justify-between">
             <span className="">Verified</span>
-            <span className="font-bold">{displayData.user?.verified ? "Yes" : "No"}</span>
+            <span className="font-bold">{dashboardData.user?.verified ? "Yes" : "No"}</span>
           </div>
         </div>
       </div> */}
@@ -423,38 +395,38 @@ const Dashboard = () => {
           {[
             {
               title: "Total Investment",
-              value: displayData.wallets?.totalInvestment || "$0.00",
+              value: dashboardData.wallets?.totalInvestment || "$0.00",
               color: "bg-purple-500",
               icon: <FaDollarSign className="text-white" />,
             },
 
             {
               title: "Available Wallet Balance",
-              value: displayData.wallets?.totalWalletBalance || "$0.00",
+              value: dashboardData.wallets?.totalWalletBalance || "$0.00",
               color: "bg-blue-500",
               icon: <FaDollarSign className="text-white" />,
             },
             {
               title: "Total ROI",
-              value: displayData.incomes?.roiIncome || "$0.00",
+              value: dashboardData.incomes?.roiIncome || "$0.00",
               color: "bg-orange-500",
               icon: <FaChartLine className="text-white" />,
             },
             {
               title: "Total Level Rewards",
-              value: displayData.incomes?.totalLevelRewards || "$0.00",
+              value: dashboardData.incomes?.totalLevelRewards || "$0.00",
               color: "bg-blue-500",
               icon: <FaBullseye className="text-white" />,
             },
             {
               title: "Total Referral Rewards",
-              value: displayData.incomes?.levelIncome || "$0.00",
+              value: dashboardData.incomes?.levelIncome || "$0.00",
               color: "bg-blue-500",
               icon: <FaDollarSign className="text-white" />,
             },
             {
               title: "Total Earnings",
-              value: displayData.profitTracker?.earning || "$0.00",
+              value: dashboardData.profitTracker?.earning || "$0.00",
               color: "bg-blue-500",
               icon: <FaDollarSign className="text-white" />,
             },
@@ -478,27 +450,27 @@ const Dashboard = () => {
           {[
             {
               name: "Deposit Wallet",
-              balance: displayData.wallets?.depositWallet || "0.00",
+              balance: dashboardData.wallets?.depositWallet || "0.00",
             },
             {
               name: "My Wallet",
-              balance: displayData.wallets?.myWallet || "0.00",
+              balance: dashboardData.wallets?.myWallet || "0.00",
             },
             {
               name: "Principle Wallet",
-              balance: displayData.wallets?.principleWallet || "0.00",
+              balance: dashboardData.wallets?.principleWallet || "0.00",
             },
             {
               name: "URWA Wallet",
-              balance: displayData.wallets?.emgtWallet || "0.00",
+              balance: dashboardData.wallets?.emgtWallet || "0.00",
             },
             {
               name: "Referral Wallet",
-              balance: displayData.wallets?.referralWallet || "0.00",
+              balance: dashboardData.wallets?.referralWallet || "0.00",
             },
             {
               name: "Total Withdraw",
-              balance: displayData.transactions?.totalWithdraw || "0.00",
+              balance: dashboardData.transactions?.totalWithdraw || "0.00",
             },
           ].map((wallet, idx) => {
             return (
@@ -526,7 +498,7 @@ const Dashboard = () => {
                       ($
                       {(
                         Number(wallet.balance || 0) *
-                        Number(displayData.tokenOverview?.price || 0)
+                        Number(dashboardData.tokenOverview?.price || 0)
                       ).toLocaleString("en-IN", {
                         minimumFractionDigits: 2,
                       })}
@@ -601,15 +573,15 @@ const Dashboard = () => {
             {[
               {
                 label: "ROI Income",
-                value: displayData.incomes?.roiIncome || "$0.00",
+                value: dashboardData.incomes?.roiIncome || "$0.00",
               },
               {
                 label: "Level Income",
-                value: displayData.incomes?.totalLevelRewards || "$0.00",
+                value: dashboardData.incomes?.totalLevelRewards || "$0.00",
               },
               {
                 label: "Referral Income",
-                value: displayData.incomes?.levelIncome || "$0.00",
+                value: dashboardData.incomes?.levelIncome || "$0.00",
               },
             ].map((item, idx) => (
               <div key={idx} className="flex justify-between">
@@ -633,7 +605,7 @@ const Dashboard = () => {
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 bg-slate-700 rounded-lg p-3">
               <input
                 type="text"
-                value={isDemoMode ? `${appConfig.frontendURL}/user/signup?referral=DEMO2026` : displayData.referralLink}
+                value={dashboardData.referralLink}
                 readOnly
                 className="flex-1 bg-transparent text-blue-300 text-sm outline-none w-full sm:w-auto"
               />
@@ -654,17 +626,17 @@ const Dashboard = () => {
               {[
                 {
                   text: "Direct Business",
-                  value: displayData.teamBusiness?.directBusiness || "$0.00",
+                  value: dashboardData.teamBusiness?.directBusiness || "$0.00",
                 },
                 {
                   text: "Total Team Business",
                   value:
-                    displayData.teamBusiness?.totalTeamBusiness || "$0.00",
+                    dashboardData.teamBusiness?.totalTeamBusiness || "$0.00",
                 },
                 {
                   text: "Today Team Business",
                   value:
-                    displayData.teamBusiness?.todayTeamBusiness || "$0.00",
+                    dashboardData.teamBusiness?.todayTeamBusiness || "$0.00",
                 },
               ].map((item, idx) => (
                 <div key={idx} className="flex justify-between items-center">
@@ -689,19 +661,19 @@ const Dashboard = () => {
             {[
               {
                 label: "Investment",
-                value: displayData.profitTracker?.investment || "$0.00",
+                value: dashboardData.profitTracker?.investment || "$0.00",
               },
               {
                 label: "Total Earnings",
-                value: displayData.profitTracker?.earning || "$0.00",
+                value: dashboardData.profitTracker?.earning || "$0.00",
               },
               {
                 label: "ROI + Level",
-                value: displayData.profitTracker?.earningWithoutCap || "$0.00",
+                value: dashboardData.profitTracker?.earningWithoutCap || "$0.00",
               },
               {
                 label: "Earnings Times",
-                value: displayData.profitTracker?.earningTimes || "$0.00",
+                value: dashboardData.profitTracker?.earningTimes || "$0.00",
               },
             ].map((item, idx) => (
               <div key={idx} className="flex justify-between">
@@ -743,7 +715,7 @@ const Dashboard = () => {
           </h3>
           <p className="text-sm text-slate-400">Total Investment</p>
           <p className="text-2xl font-bold">
-            {displayData.wallets?.totalInvestment || "$0.00"}
+            {dashboardData.wallets?.totalInvestment || "$0.00"}
           </p>
         </div>
 
@@ -757,7 +729,7 @@ const Dashboard = () => {
               </div>
               <p className="text-sm text-slate-400">Monthly ROI Income</p>
               <p className="text-xl font-bold">
-                {displayData.incomes?.monthlyIncome || "$0.00"}
+                {dashboardData.incomes?.monthlyIncome || "$0.00"}
               </p>
             </div>
             <div className="space-y-4">
@@ -768,7 +740,7 @@ const Dashboard = () => {
               </div>
               <p className="text-sm text-slate-400">Daily ROI Income</p>
               <p className="text-xl font-bold">
-                {displayData.incomes?.dailyIncome || "$0.00"}
+                {dashboardData.incomes?.dailyIncome || "$0.00"}
               </p>
             </div>
           </div>
@@ -825,17 +797,17 @@ const Dashboard = () => {
         {[
           {
             title: "Total Team",
-            value: displayData.teamStats?.totalTeam || 0,
+            value: dashboardData.teamStats?.totalTeam || 0,
             icon: <FaPeopleGroup className="text-2xl text-white" />,
           },
           {
             title: "My Direct",
-            value: displayData.teamStats?.myDirect || 0,
+            value: dashboardData.teamStats?.myDirect || 0,
             icon: <BsMicrosoftTeams className="text-2xl text-white" />,
           },
           {
             title: "Indirect",
-            value: displayData.teamStats?.indirect || 0,
+            value: dashboardData.teamStats?.indirect || 0,
             icon: <FaPeopleArrows className="text-2xl text-white" />,
           },
         ].map((label, idx) => (
@@ -862,7 +834,7 @@ const Dashboard = () => {
           </div>
           <p className="text-lg font-bold mb-1">Urban RWA Token Price</p>
           <p className="text-white text-sm">
-            1 URWA = USDT {displayData.tokenOverview?.price || "0"}
+            1 URWA = USDT {dashboardData.tokenOverview?.price || "0"}
           </p>
         </div>
       </div>
@@ -897,7 +869,7 @@ const Dashboard = () => {
             LEVEL ACHIEVEMENT
           </h3>
           <div className="text-yellow-500 font-bold mb-2">
-            {displayData.wallets?.latestLevelRank || "N/A"}
+            {dashboardData.wallets?.latestLevelRank || "N/A"}
           </div>
           <button
             className="bg-secondary hover:bg-blue-700 text-white py-2 px-4 rounded text-sm"

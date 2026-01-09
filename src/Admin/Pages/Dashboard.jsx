@@ -178,8 +178,8 @@ const Dashboard = () => {
       {
         title: "Total EMGTWallet Balance",
         value: dashboardData.totalUserEMGTWalletBalance
-          ? `EMGT${Number(dashboardData.totalUserEMGTWalletBalance).toLocaleString()}`
-          : "EMGT 0",
+          ? `URWA${Number(dashboardData.totalUserEMGTWalletBalance).toLocaleString()}`
+          : "URWA 0",
         icon: FaHandHoldingUsd,
         gradient: "linear-gradient(135deg,#dd5e89,#f7bb97)",
         link: "/admin/user-management?wallet=emgt",

@@ -204,7 +204,7 @@ const SetTokenPrice = () => {
               aria-label="Select currency type"
             >
               <option value="USDT">USDT</option>
-              <option value="EMGT">EMGT</option>
+              <option value="EMGT">URWA</option>
             </select>
           </div>
 

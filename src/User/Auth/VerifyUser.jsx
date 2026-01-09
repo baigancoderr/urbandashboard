@@ -63,7 +63,7 @@ const VerifyUserPage = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/resend-otp`, {
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
         email: formData.email,
         type: verificationType,
       });
@@ -87,7 +87,7 @@ const VerifyUserPage = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/verify-user`, {
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/verify-otp`, {
         email: formData.email,
         otp: formData.otp,
         type: verificationType,

@@ -13,26 +13,27 @@ const TeamTreeView = () => {
 
   // Transform API data to match react-d3-tree format
   const transformTreeData = useCallback((apiData) => {
-    if (!apiData?.binary_tree) {
+    // apiData is response.data, e.g., {status, message, data: {selfInvestment, teamInvestment, data: [{...}] }}
+    const root = apiData?.data?.data?.[0];
+    if (!root) {
       return [];
     }
+
     const transformNode = (node) => {
       if (!node) return null;
       return {
         name: node.name || "Unknown",
         attributes: {
-          Username: node.user_id || "Unknown", // Use user_id as Username
-          Sponsor: node.sponsor_id || "Unknown",
+          Username: node.username || "Unknown",
+          Sponsor: node.sponsor_id || "Unknown", // Fallback to "Unknown" if not present
           Self: `$${node.selfInvestment || 0}`,
           Team: `$${node.teamInvestment || 0}`,
         },
-        children: [
-          transformNode(node.left),
-          transformNode(node.right),
-        ].filter(Boolean),
+        children: node.children ? node.children.map(transformNode).filter(Boolean) : [],
       };
     };
-    return [transformNode(apiData.binary_tree)]; // Wrap as array for react-d3-tree
+
+    return [transformNode(root)]; // Wrap as array for react-d3-tree; single node if no children
   }, []);
 
   // Fetch team tree data using useQuery
@@ -41,7 +42,7 @@ const TeamTreeView = () => {
     queryFn: async () => {
       const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
       if (!token) throw new Error("No authentication token found. Please log in.");
-      const response = await axios.get(`${appConfig.baseURL}/api/auth/binary-tree`, {
+      const response = await axios.get(`${appConfig.baseURL}/user/team-tree-view`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return transformTreeData(response.data);

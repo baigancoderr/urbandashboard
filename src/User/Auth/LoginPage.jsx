@@ -8,16 +8,17 @@ import { toast } from "react-toastify";
 import { appConfig } from "../../config/appConfig";
 
 const LoginPage = () => {
-  const navigate = useNavigate();
+ const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
+    otp: "",
     remember: localStorage.getItem("rememberMe") === "true",
   });
-  const [errors, setErrors] = useState({ email: "", password: "" });
+  const [errors, setErrors] = useState({ email: "", password: "", otp: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [demoMode, setDemoMode] = useState(false);
+  const [otpRequested, setOtpRequested] = useState(false);
 
   // Check if already logged in on mount
   useEffect(() => {
@@ -53,52 +54,88 @@ const LoginPage = () => {
     } else if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters.";
     }
+    if (otpRequested && !formData.otp) {
+      newErrors.otp = "OTP is required.";
+    } else if (otpRequested && !/^\d{6}$/.test(formData.otp)) {
+      newErrors.otp = "OTP must be a 6-digit number.";
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Demo Mode: Skip validation and API calls
-    if (demoMode) {
-      setIsLoading(true);
-      setTimeout(() => {
-        // Set demo mode flag and token
-        localStorage.setItem("userDemoMode", "true");
-        localStorage.setItem("authToken", "demo_token_" + Date.now());
-        toast.success("🚀 Logged in with Demo Mode!");
-        setIsLoading(false);
-        navigate("/user/dashboard", { replace: true });
-      }, 800);
+  const handleRequestOTP = async () => {
+    if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
+      setErrors((prev) => ({
+        ...prev,
+        email: formData.email ? "Enter a valid email address." : "Email is required.",
+      }));
       return;
     }
 
+    setIsLoading(true);
+    try {
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
+        email: formData.email,
+        purpose: "login",
+      });
+      const { message } = response.data;
+      toast.success(message || "OTP sent to your email!");
+      setOtpRequested(true);
+    } catch (error) {
+      const errorMessage = error.response?.data?.message || "Failed to send OTP.";
+      if (errorMessage === "User not found") {
+        setErrors((prev) => ({ ...prev, email: "User not found." }));
+      } else if (errorMessage === "Too many OTP resend attempts. Please try again later.") {
+        toast.error(errorMessage);
+      } else {
+        toast.error(errorMessage);
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     if (!validate()) return;
+
+    if (!otpRequested) {
+      await handleRequestOTP();
+      return;
+    }
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/login`, {
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/login`, {
         email: formData.email,
         password: formData.password,
+        otp: formData.otp,
       });
-      const { message } = response.data;
+      const { message, data } = response.data;
+      const { token } = data;
 
-      // OTP sent successfully, redirect to verify page
-      toast.success(message || "Login OTP sent to your email for verification");
-
-      // Pass email and type to verify page via state
-      navigate("/user/verify-user", {
-        state: {
-          email: formData.email,
-          type: "login"
-        },
-        replace: true
-      });
-
+      if (token) {
+        const storage = formData.remember ? localStorage : sessionStorage;
+        storage.setItem("authToken", token);
+        if (formData.remember) {
+          localStorage.setItem("rememberMe", "true");
+        } else {
+          localStorage.removeItem("rememberMe");
+        }
+        toast.success(message || "Login successful!");
+        setTimeout(() => navigate("/user/dashboard", { replace: true }), 1000);
+      } else {
+        toast.error("Login failed: No token received");
+      }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || "Invalid email or password.";
-      if (errorMessage === "Invalid credentials" || errorMessage === "User not found") {
+      const errorMessage = error.response?.data?.message || "Invalid email, password, or OTP.";
+      if (errorMessage === "Email not verified") {
+        navigate("/user/verify-user", { replace: true });
+        toast.info("Please verify your email before proceeding.");
+      } else if (errorMessage === "Invalid OTP" || errorMessage === "OTP expired") {
+        setErrors((prev) => ({ ...prev, otp: errorMessage }));
+        toast.error(errorMessage);
+      } else if (errorMessage === "Invalid credentials") {
         setErrors((prev) => ({
           ...prev,
           email: errorMessage,
@@ -227,6 +264,29 @@ const LoginPage = () => {
                 </p>
               )}
             </div>
+             {otpRequested && (
+              <div>
+                <input
+                  type="text"
+                  name="otp"
+                  placeholder="Enter 6-digit OTP"
+                  value={formData.otp}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 rounded-md bg-secondary/10 border ${
+                    errors.otp ? "border-red-500" : "border-white/10"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.otp ? "focus:ring-red-500" : "focus:ring-primary"
+                  }`}
+                  disabled={isLoading}
+                  aria-label="OTP input"
+                />
+                {errors.otp && (
+                  <p className="text-red-500 text-sm mt-1" role="alert">
+                    {errors.otp}
+                  </p>
+                )}
+              </div>
+            )}
             <div className="flex items-center justify-between text-sm text-gray-700">
               <label className="flex items-center gap-2">
                 <input

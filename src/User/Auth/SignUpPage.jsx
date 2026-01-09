@@ -86,7 +86,7 @@ const SignUpPage = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/signup`, data);
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/signup`, data);
       const result = response.data;
 
       toast.success(result.message || "Signup successful! Redirecting to OTP verification...");

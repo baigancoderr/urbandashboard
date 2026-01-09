@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSidebar } from "../../Contexts/SidebarContext";
-import logo from '../../../assets/adminImages/Logo/logo_main.png'
+import logo from '../../../assets/userImages/Logo/logo_lght.png'
 
 import {
   FaThLarge,
@@ -38,11 +38,11 @@ const navItems = [
     name: "Set Token Price",
      path: "/admin/set-token-price",
   },
-  {
-    icon: <FaChartPie />,
-    name: "Trade Management",
-    path: "/admin/trade-management",
-  },
+  // {
+  //   icon: <FaChartPie />,
+  //   name: "Trade Management",
+  //   path: "/admin/trade-management",
+  // },
   {
     icon: <FaWallet />,
     name: "Users Deposit",
