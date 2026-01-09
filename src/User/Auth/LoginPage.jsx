@@ -272,7 +272,7 @@ const LoginPage = () => {
                   placeholder="Enter 6-digit OTP"
                   value={formData.otp}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-md bg-secondary/10 border ${
+                  className={`w-full px-4 py-3 text-gray-800 rounded-md bg-secondary/10 border ${
                     errors.otp ? "border-red-500" : "border-white/10"
                   } focus:outline-none focus:ring-2 ${
                     errors.otp ? "focus:ring-red-500" : "focus:ring-primary"

@@ -16,6 +16,7 @@ const SignUpPage = () => {
     email: "",
     phone: "",
     country: "",
+    position: "",
     password: "",
     reenterpassword: "",
   });
@@ -54,6 +55,9 @@ const SignUpPage = () => {
 
     if (!formData.country.trim()) newErrors.country = "Country is required";
 
+    if (formData.position && !["left", "right"].includes(formData.position))
+      newErrors.position = "Invalid position";
+
     if (!formData.password.trim()) newErrors.password = "Password is required";
     else if (formData.password.length < 6)
       newErrors.password = "Minimum 6 characters required";
@@ -76,6 +80,7 @@ const SignUpPage = () => {
 
     const data = {
       sponsor_id: formData.referral.trim() || appConfig.defaultReferral || "URWA00001",
+      position: formData.position || undefined,
       first_name: formData.firstName,
       last_name: formData.lastName,
       country: formData.country,
@@ -170,6 +175,7 @@ const SignUpPage = () => {
                 aria-label="Referral code input"
               />
             </div>
+            
 
             {/* First Name & Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -256,6 +262,7 @@ const SignUpPage = () => {
             </div>
 
             {/* Country */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <select
                 name="country"
@@ -279,6 +286,30 @@ const SignUpPage = () => {
                   {errors.country}
                 </p>
               )}
+            </div>
+
+            <div>
+              <select
+                name="position"
+                value={formData.position}
+                onChange={handleChange}
+                className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.position ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${errors.position ? "focus:ring-red-500" : "focus:ring-blue-700"
+                  }`}
+                disabled={isLoading}
+                aria-label="Position select"
+              >
+                <option value="">Select Position (Optional)</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+              </select>
+              {errors.position && (
+                <p className="text-red-500 text-xs mt-1" role="alert">
+                  {errors.position}
+                </p>
+              )}
+            </div>
+
             </div>
 
             {/* Password & Confirm Password */}
