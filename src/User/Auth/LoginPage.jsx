@@ -8,14 +8,14 @@ import { toast } from "react-toastify";
 import { appConfig } from "../../config/appConfig";
 
 const LoginPage = () => {
- const navigate = useNavigate();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    email: "",
+    user_id: "",
     password: "",
     otp: "",
     remember: localStorage.getItem("rememberMe") === "true",
   });
-  const [errors, setErrors] = useState({ email: "", password: "", otp: "" });
+  const [errors, setErrors] = useState({ user_id: "", password: "", otp: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [otpRequested, setOtpRequested] = useState(false);
@@ -44,10 +44,8 @@ const LoginPage = () => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.email) {
-      newErrors.email = "Email is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "Enter a valid email address.";
+    if (!formData.user_id) {
+      newErrors.user_id = "User ID is required.";
     }
     if (!formData.password) {
       newErrors.password = "Password is required.";
@@ -64,10 +62,10 @@ const LoginPage = () => {
   };
 
   const handleRequestOTP = async () => {
-    if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
+    if (!formData.user_id) {
       setErrors((prev) => ({
         ...prev,
-        email: formData.email ? "Enter a valid email address." : "Email is required.",
+        user_id: "User ID is required.",
       }));
       return;
     }
@@ -75,16 +73,16 @@ const LoginPage = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
-        email: formData.email,
+        user_id: formData.user_id,
         purpose: "login",
       });
       const { message } = response.data;
-      toast.success(message || "OTP sent to your email!");
+      toast.success(message || "OTP sent!");
       setOtpRequested(true);
     } catch (error) {
       const errorMessage = error.response?.data?.message || "Failed to send OTP.";
       if (errorMessage === "User not found") {
-        setErrors((prev) => ({ ...prev, email: "User not found." }));
+        setErrors((prev) => ({ ...prev, user_id: "User not found." }));
       } else if (errorMessage === "Too many OTP resend attempts. Please try again later.") {
         toast.error(errorMessage);
       } else {
@@ -107,7 +105,7 @@ const LoginPage = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${appConfig.baseURL}/user/auth/login`, {
-        email: formData.email,
+        user_id: formData.user_id,
         password: formData.password,
         otp: formData.otp,
       });
@@ -128,17 +126,17 @@ const LoginPage = () => {
         toast.error("Login failed: No token received");
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || "Invalid email, password, or OTP.";
+      const errorMessage = error.response?.data?.message || "Invalid user ID, password, or OTP.";
       if (errorMessage === "Email not verified") {
         navigate("/user/verify-user", { replace: true });
-        toast.info("Please verify your email before proceeding.");
+        toast.info("Please verify your account before proceeding.");
       } else if (errorMessage === "Invalid OTP" || errorMessage === "OTP expired") {
         setErrors((prev) => ({ ...prev, otp: errorMessage }));
         toast.error(errorMessage);
       } else if (errorMessage === "Invalid credentials") {
         setErrors((prev) => ({
           ...prev,
-          email: errorMessage,
+          user_id: errorMessage,
           password: errorMessage,
         }));
         toast.error(errorMessage);
@@ -190,47 +188,25 @@ const LoginPage = () => {
             Enter your credentials to receive an OTP for verification.
           </p>
 
-          {/* Demo Mode Option */}
-          {/* <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-500/30 rounded-xl">
-            <label className="flex items-start gap-3 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={demoMode}
-                onChange={(e) => setDemoMode(e.target.checked)}
-                className="w-5 h-5 mt-0.5 accent-blue-600 cursor-pointer"
-              />
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">🚀</span>
-                  <p className="text-blue-600 font-bold text-sm">Demo Mode Login</p>
-                </div>
-                <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  Enable this to login without server connection. Perfect for UI/UX testing.
-                  No API calls will be made and dummy data will be displayed.
-                </p>
-              </div>
-            </label>
-          </div> */}
-
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
             <div>
               <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                autoComplete="email"
-                value={formData.email}
+                type="text"
+                name="user_id"
+                placeholder="User ID"
+                autoComplete="username"
+                value={formData.user_id}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.email ? "border-red-500" : "border-gray-300"
-                  } focus:outline-none focus:ring-2 ${errors.email ? "focus:ring-red-500" : "focus:ring-blue-700"
+                className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.user_id ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${errors.user_id ? "focus:ring-red-500" : "focus:ring-blue-700"
                   }`}
                 disabled={isLoading}
                 autoFocus
-                aria-label="Email input"
+                aria-label="User ID input"
               />
-              {errors.email && (
+              {errors.user_id && (
                 <p className="text-red-500 text-sm mt-1" role="alert">
-                  {errors.email}
+                  {errors.user_id}
                 </p>
               )}
             </div>

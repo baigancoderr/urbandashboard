@@ -11,7 +11,7 @@ const ForgotPasswordPage = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    email: "",
+    user_id: "",
     otp: "",
     newPassword: "",
     confirmPassword: "",
@@ -39,11 +39,9 @@ const ForgotPasswordPage = () => {
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const validateEmail = () => {
+  const validateUserId = () => {
     const newErrors = {};
-    if (!formData.email.trim()) newErrors.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
-      newErrors.email = "Invalid email";
+    if (!formData.user_id.trim()) newErrors.user_id = "User ID is required";
     return newErrors;
   };
 
@@ -61,25 +59,25 @@ const ForgotPasswordPage = () => {
   };
 
   const handleSendOtp = async () => {
-    const emailErrors = validateEmail();
-    if (Object.keys(emailErrors).length > 0) {
-      setErrors(emailErrors);
+    const userIdErrors = validateUserId();
+    if (Object.keys(userIdErrors).length > 0) {
+      setErrors(userIdErrors);
       return;
     }
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/resend-otp`, {
-        email: formData.email,
-        "type": "reset"
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
+        user_id: formData.user_id,
+        "purpose": "reset"
       });
       setOtpSent(true);
       setTimer(60);
-      toast.success(response.data.message || `OTP sent to ${formData.email}`);
+      toast.success(response.data.message || `OTP sent!`);
     } catch (error) {
       console.log("Send OTP Error:", error.response?.data, error.response?.status);
       toast.error(error.response?.data?.message || "Failed to send OTP");
-      setErrors((prev) => ({ ...prev, email: error.response?.data?.message || "Failed to send OTP" }));
+      setErrors((prev) => ({ ...prev, user_id: error.response?.data?.message || "Failed to send OTP" }));
     } finally {
       setIsLoading(false);
     }
@@ -95,11 +93,11 @@ const ForgotPasswordPage = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/api/auth/reset-password`, {
-        email: formData.email,
+      const response = await axios.post(`${appConfig.baseURL}/user/auth/reset-password`, {
+        user_id: formData.user_id,
         otp: formData.otp,
-        new_password: formData.newPassword,
-        confirm_password: formData.confirmPassword,
+        newPassword: formData.newPassword,
+        confirmPassword: formData.confirmPassword,
       });
       toast.success(response.data.message || "Password reset successfully");
       setTimeout(() => navigate("/user/login", { replace: true }), 1000); // Delay for toast visibility
@@ -156,23 +154,23 @@ const ForgotPasswordPage = () => {
           </div>
           <h2 className="text-3xl font-bold mb-4 text-gray-800">Reset Your Password</h2>
           <p className="text-sm text-gray-600 mb-6">
-            Enter your email to receive an OTP, then use it to set a new password.
+            Enter your User ID to receive an OTP, then use it to set a new password.
           </p>
 
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-            {/* Email + Send OTP */}
+            {/* User ID + Send OTP */}
             <div>
               <div className="w-full relative rounded-md bg-gray-50 border border-gray-300 focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-700">
                 <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                  type="text"
+                  name="user_id"
+                  value={formData.user_id}
                   onChange={handleChange}
-                  placeholder="Email"
+                  placeholder="User ID"
                   className="bg-transparent text-gray-800 h-full px-4 py-3 w-full focus:outline-none"
                   disabled={isLoading || otpSent}
                   autoFocus
-                  aria-label="Email input"
+                  aria-label="User ID input"
                 />
                 <button
                   type="button"
@@ -210,9 +208,9 @@ const ForgotPasswordPage = () => {
                   )}
                 </button>
               </div>
-              {errors.email && (
+              {errors.user_id && (
                 <p className="text-red-500 text-xs mt-1" role="alert">
-                  {errors.email}
+                  {errors.user_id}
                 </p>
               )}
             </div>

@@ -8,7 +8,7 @@ import { appConfig } from "../../config/appConfig";
 
 const VerifyUserPage = () => {
   const [formData, setFormData] = useState({
-    email: "",
+    user_id: "",
     otp: "",
   });
   const navigate = useNavigate();
@@ -16,16 +16,16 @@ const VerifyUserPage = () => {
   const [errors, setErrors] = useState({});
   const [timer, setTimer] = useState(60); // Start with 60 seconds
   const [isLoading, setIsLoading] = useState(false);
-  const [isEmailSent, setIsEmailSent] = useState(false); // Track if OTP was sent
+  const [isOtpRequested, setIsOtpRequested] = useState(false); // Track if OTP was sent
   const [verificationType, setVerificationType] = useState("signup"); // Track if it's login or signup
 
   useEffect(() => {
-    // Pre-fill email from navigation state if available
-    const email = location.state?.email || "";
+    // Pre-fill user_id from navigation state if available
+    const user_id = location.state?.user_id || "";
     const type = location.state?.type || "signup"; // Get type from state (login or signup)
-    if (email) {
-      setFormData((prev) => ({ ...prev, email }));
-      setIsEmailSent(true); // Assume OTP was sent if email is passed
+    if (user_id) {
+      setFormData((prev) => ({ ...prev, user_id }));
+      setIsOtpRequested(true); // Assume OTP was sent if user_id is passed
       setTimer(60); // Start timer for resend OTP
       setVerificationType(type); // Set verification type
     }
@@ -47,29 +47,27 @@ const VerifyUserPage = () => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.email.trim()) newErrors.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
-      newErrors.email = "Invalid email";
+    if (!formData.user_id.trim()) newErrors.user_id = "User ID is required";
     if (!formData.otp.trim()) newErrors.otp = "OTP is required";
     else if (!/^\d{6}$/.test(formData.otp)) newErrors.otp = "OTP must be a 6-digit number";
     return newErrors;
   };
 
   const handleResendOtp = async () => {
-    if (!formData.email.trim()) {
-      setErrors((prev) => ({ ...prev, email: "Email is required" }));
+    if (!formData.user_id.trim()) {
+      setErrors((prev) => ({ ...prev, user_id: "User ID is required" }));
       return;
     }
 
     setIsLoading(true);
     try {
       const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
-        email: formData.email,
+        user_id: formData.user_id,
         type: verificationType,
       });
-      toast.success(response.data.message || `New OTP sent to ${formData.email}`);
+      toast.success(response.data.message || `New OTP sent!`);
       setTimer(60);
-      setIsEmailSent(true); // Mark OTP as sent
+      setIsOtpRequested(true); // Mark OTP as sent
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to resend OTP");
     } finally {
@@ -88,7 +86,7 @@ const VerifyUserPage = () => {
     setIsLoading(true);
     try {
       const response = await axios.post(`${appConfig.baseURL}/user/auth/verify-otp`, {
-        email: formData.email,
+        user_id: formData.user_id,
         otp: formData.otp,
         type: verificationType,
       });
@@ -96,17 +94,16 @@ const VerifyUserPage = () => {
 
       const successMessage = verificationType === "login"
         ? "Login successful! Redirecting..."
-        : "Email verified successfully! Redirecting...";
+        : "Account verified successfully! Redirecting...";
 
       toast.success(result.message || successMessage);
 
-      // Store token in localStorage
-       const { token } = response.data; // Adjust based on your API response
+      // Store token in localStorage/sessionStorage
+      const { token } = response.data; // Adjust based on your API response
       if (token) {
         const storage = localStorage.getItem("rememberMe") === "true" ? localStorage : sessionStorage;
         storage.setItem("authToken", token);
       }
-
 
       setTimeout(() => navigate("/user/dashboard", { replace: true }), 1000);
     } catch (error) {
@@ -154,30 +151,30 @@ const VerifyUserPage = () => {
             <img src={logo} className="w-20" alt="Logo" />
           </div>
           <h2 className="text-3xl font-bold mb-4 text-gray-800">
-            {verificationType === "login" ? "Verify Login" : "Verify your email"}
+            {verificationType === "login" ? "Verify Login" : "Verify your account"}
           </h2>
           <p className="text-sm text-gray-600 mb-6">
             {verificationType === "login"
-              ? `Enter the OTP sent to ${formData.email || "your email"} to complete login.`
-              : `Enter the OTP sent to ${formData.email || "your email"} to verify your account.`
+              ? `Enter the OTP sent for User ID ${formData.user_id || "your account"} to complete login.`
+              : `Enter the OTP sent for User ID ${formData.user_id || "your account"} to verify.`
             }
           </p>
 
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
             <div>
               <input
-                type="email"
-                name="email"
-                value={formData.email}
+                type="text"
+                name="user_id"
+                value={formData.user_id}
                 onChange={handleChange}
-                placeholder="Email"
+                placeholder="User ID"
                 className="w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                disabled={isLoading || isEmailSent} // Disable after OTP is sent
-                aria-label="Email input"
+                disabled={isLoading || isOtpRequested} // Disable after OTP is sent
+                aria-label="User ID input"
               />
-              {errors.email && (
+              {errors.user_id && (
                 <p className="text-red-500 text-xs mt-1" role="alert">
-                  {errors.email}
+                  {errors.user_id}
                 </p>
               )}
             </div>
@@ -221,9 +218,9 @@ const VerifyUserPage = () => {
               className={`w-full py-3 rounded-md bg-gradient-to-br from-blue-500 to-blue-700 text-white hover:opacity-90 transition-colors font-semibold ${isLoading ? "opacity-50 cursor-not-allowed" : ""
                 }`}
               disabled={isLoading}
-              aria-label="Verify email button"
+              aria-label="Verify button"
             >
-              {isLoading ? "Processing..." : "Verify Email"}
+              {isLoading ? "Processing..." : verificationType === "login" ? "Verify & Login" : "Verify Account"}
             </button>
           </form>
 
@@ -232,11 +229,11 @@ const VerifyUserPage = () => {
             <span className="text-gray-600 text-sm">
               Back to{" "}
               <Link
-                to="/user/signup"
+                to={verificationType === "signup" ? "/user/signup" : "/user/login"}
                 className="text-blue-600 underline-offset-4 hover:underline text-nowrap"
-                aria-label="Back to sign up"
+                aria-label="Back to sign up/login"
               >
-                Sign Up
+                {verificationType === "signup" ? "Sign Up" : "Sign In"}
               </Link>
             </span>
             <hr className="flex-1 border-gray-300" />
