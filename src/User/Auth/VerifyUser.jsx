@@ -63,7 +63,7 @@ const VerifyUserPage = () => {
     try {
       const response = await axios.post(`${appConfig.baseURL}/user/auth/resend-otp`, {
         user_id: formData.user_id,
-        type: verificationType,
+        purpose: verificationType,
       });
       toast.success(response.data.message || `New OTP sent!`);
       setTimer(60);
