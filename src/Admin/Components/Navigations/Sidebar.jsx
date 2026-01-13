@@ -47,7 +47,7 @@ const navItems = [
     icon: <FaWallet />,
     name: "Users Deposit",
     subItems: [
-      // { name: "Deposit", path: "/admin/user-deposit/deposit", pro: false },
+      { name: "Deposit", path: "/admin/user-deposit/deposit", pro: false },
       { name: "Report", path: "/admin/user-deposit/deposit-report", pro: false },
     ],
   },

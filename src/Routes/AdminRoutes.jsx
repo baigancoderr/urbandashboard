@@ -19,7 +19,7 @@ const VarifyEmail = lazy(() => import('../Admin/Auth/VarifyEmail'));
 const Dashboard = lazy(() => import('../Admin/Pages/Dashboard'));
 const UserManagment = lazy(() => import('../Admin/Pages/UserManagement'));
 const SetTokenPrice = lazy(() => import('../Admin/Pages/SetTokenPrice'));
-// const Deposit = lazy(() => import('../Admin/Pages/UsersDeposit/Deposit'));
+const Deposit = lazy(() => import('../Admin/Pages/UsersDeposit/Deposit'));
 const DepositReport = lazy(() => import('../Admin/Pages/UsersDeposit/DepositReport'));
 const UserWalletUpdate = lazy(() => import('../Admin/Pages/UsersWalletUpdate/WalletUpdate'));
 const UserWalletUpdateReport = lazy(() => import('../Admin/Pages/UsersWalletUpdate/WalletUpdateReport'));
@@ -137,14 +137,14 @@ const AdminRoutes = () => {
               </Suspense>
             }
           />
-          {/* <Route 
+          <Route 
             path="user-deposit/deposit"
             element={
               <Suspense fallback={<AdminLoader />}>
                 <Deposit />
               </Suspense>
             }
-          /> */}
+          />
           <Route
             path="user-deposit/deposit-report"
             element={
