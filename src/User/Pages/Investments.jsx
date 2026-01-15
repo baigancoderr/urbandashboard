@@ -133,38 +133,49 @@ const PROPERTIES = [
     growth: "15–25",
     image: one,
   },
+{
+  id: 2,
+  category: "tokenized",
+  title: "Beverly Hills Estate",
+  location: "Beverly Hills, California",
+  // Badges
+  risk: "Low Risk",
+  chain: "Ethereum",  
+  growth: "20–30%",    
+  image: two,
+  // Pricing
+  value: "$5.00M",
+  tokenPrice: "$28.75",
+  // Token stats
+  slots: 68000, 
+  tokenHolders: 215, 
+  volume24h: "$98K",  
+  minInvestment: "$288", 
+  // Progress
+  progress: "132 / 200 slots",
+  // Property details
+  beds: 5,
+  baths: 4,
+  area: "450m²",
+},
+
   {
-    id: 2,
-    category: "tokenized",
-    title: "Beverly Hills Estate",
-    location: "Beverly Hills, California",
-    risk: "Low Risk",
-    value: "$5.00M",
-    tokenPrice: "$28.75",
-    slots: 68,
-    progress: "132 / 200 slots",
-    beds: 5,
-    baths: 4,
-    area: "450m²",
-    growth: "20–30%",
-    image: two,
-  },
-  {
-    id: 3,
-    category: "construction",
-    title: "Miami Beach Condo",
-    location: "Miami Beach, Florida",
-    risk: "Medium-Low Risk",
-    value: "$1.50M",
-    tokenPrice: "$5.80",
-    slots: 225,
-    progress: "75 / 300 slots",
-    beds: 2,
-    baths: 2,
-    area: "120m²",
-    growth: "30–40%",
-    image: three,
-  },
+  id: 3,
+  category: "construction",
+  title: "Miami Beach Condo",
+  location: "Miami Beach, Florida",
+  risk: "Medium-Low Risk",
+  value: "$1.50M",
+  tokenPrice: "$5.80",
+  slots: 225,
+  progress: "75 / 300 slots",
+  beds: 2,
+  baths: 2,
+  area: "120m²",
+  growth: "30–40%",
+  image: three,
+},
+
 ];
 
 export default function Investments() {
@@ -408,86 +419,257 @@ export default function Investments() {
           /* ================= TOKENIZED ================= */
           if (activeTab === "tokenized") {
             return (
-              <div key={p.id} className="bg-white rounded-2xl shadow border overflow-hidden">
-                <div className="relative">
-                  <img src={p.image} className="h-48 w-full object-cover" />
-                  <span className="absolute top-3 left-3 bg-purple-600 text-white text-xs px-2 py-1 rounded">
-                    Ethereum
+             <div
+              key={p.id}
+              className="bg-white rounded-3xl shadow-lg border border-[#E5E7EB] overflow-hidden"
+            >
+              {/* IMAGE */}
+              <div className="relative">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="h-[220px] w-full object-cover"
+                />
+
+                {/* Badges */}
+                <div className="absolute top-3 left-3 flex gap-2">
+                  <span className="bg-green-500 text-white text-xs px-3 py-1 rounded-full font-medium">
+                    ↑ {p.growth}
                   </span>
-                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs px-2 py-1 rounded">
-                    +15.0%
+                  <span className="bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-medium">
+                    Tokenized
                   </span>
                 </div>
 
-                <div className="p-4 space-y-4">
-                  <h3 className="font-bold">{p.title}</h3>
-                  <p className="text-sm text-gray-500">{p.location}</p>
+                {/* Wishlist */}
+                <button className="absolute top-3 right-3 bg-white rounded-full p-2 shadow">
+                  🤍
+                </button>
 
-                  <p className="text-xl font-bold">{p.value}</p>
-
-                  <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="bg-blue-50 p-2 rounded">
-                      <p className="text-gray-500">Token Price</p>
-                      <p className="font-semibold text-blue-600">{p.tokenPrice}</p>
-                    </div>
-                    <div className="bg-green-50 p-2 rounded">
-                      <p className="text-gray-500">Appreciation</p>
-                      <p className="font-semibold text-green-600">{p.growth}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <button className="flex-1 border rounded-xl py-2">
-                      View Details
-                    </button>
-                    <button className="flex-1 bg-blue-600 text-white rounded-xl py-2">
-                      Buy Tokens
-                    </button>
-                  </div>
+                {/* Location */}
+                <div className="absolute bottom-3 left-3 text-white text-sm flex items-center gap-1">
+                  📍 {p.location}
                 </div>
               </div>
+
+              {/* CONTENT */}
+              <div className="p-5 space-y-4">
+                <h3 className="text-lg font-semibold text-[#101828]">
+                  {p.title}
+                </h3>
+
+                {/* Total Value (NO FORMAT CHANGE) */}
+                <div>
+                  <p className="text-2xl font-bold text-[#101828]">
+                    {p.value}
+                  </p>
+                  <p className="text-sm text-[#6A7282]">
+                    Total property value
+                  </p>
+                </div>
+
+                {/* Token price & appreciation */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-[#EFF6FF] rounded-xl p-3">
+                    <p className="text-xs text-[#4A5565] mb-1">
+                      TOKEN PRICE
+                    </p>
+                    <p className="text-lg font-semibold text-[#2563EB]">
+                      {p.tokenPrice}
+                    </p>
+                  </div>
+
+                  <div className="bg-[#ECFDF3] rounded-xl p-3">
+                    <p className="text-xs text-[#4A5565] mb-1">
+                      APPRECIATION
+                    </p>
+                    <p className="text-lg font-semibold text-[#16A34A]">
+                      {p.growth}
+                    </p>
+                  </div>
+                </div>
+
+                {/* STATS (sirf available data) */}
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-[#6A7282]">Available Tokens</span>
+                    <span className="font-medium text-blue-600">
+                      {p.slots}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <span className="text-[#6A7282]">Progress</span>
+                    <span className="font-medium text-[#101828]">
+                      {p.progress}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <span className="text-[#6A7282]">Area</span>
+                    <span className="font-medium text-[#101828]">
+                      {p.area}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <span className="text-[#6A7282]">Risk</span>
+                    <span className="font-medium text-[#101828]">
+                      {p.risk}
+                    </span>
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <div className="flex gap-3 pt-2">
+                  <button className="flex-1 border border-[#101828] text-[#000] rounded-full py-2 font-medium">
+                    View Details
+                  </button>
+                  <button className="flex-1 bg-gradient-to-r from-[#3B5BFF] to-[#3B1DDA] text-white rounded-full py-2 font-medium shadow-md">
+                    Buy Tokens
+                  </button>
+                </div>
+              </div>
+            </div>
+
             );
           }
 
           /* ================= CONSTRUCTION ================= */
           return (
-            <div key={p.id} className="bg-white rounded-2xl shadow border overflow-hidden">
+            <div
+              key={p.id}
+              className="bg-white rounded-2xl shadow border border-[#E5E7EB] overflow-hidden"
+            >
+              {/* IMAGE */}
               <div className="relative">
-                <img src={p.image} className="h-48 w-full object-cover" />
-                <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="h-[220px] w-full object-cover"
+                />
+
+                {/* BADGES */}
+                <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
                   Under Construction
                 </span>
+
+                <span className="absolute top-3 right-3 bg-white text-[#101828] text-xs px-3 py-1 rounded-full">
+                  {p.risk}
+                </span>
+
+                {/* TITLE OVER IMAGE */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                  <h3 className="text-white font-semibold text-lg">
+                    {p.title}
+                  </h3>
+                  <p className="text-white/90 text-sm">{p.location}</p>
+                </div>
               </div>
 
-              <div className="p-4 space-y-4">
-                <h3 className="font-bold">{p.title}</h3>
-                <p className="text-sm text-gray-500">{p.location}</p>
+              {/* BODY */}
+              <div className="p-5 space-y-5">
 
-                <div className="bg-orange-50 p-3 rounded">
-                  <p className="text-sm mb-1">Construction Progress</p>
-                  <div className="h-2 bg-gray-200 rounded">
-                    <div className="h-2 bg-orange-500 rounded w-[35%]" />
+                {/* CONSTRUCTION PROGRESS */}
+                <div className="bg-[#FFF7ED] rounded-xl p-4">
+                  <div className="flex justify-between items-center mb-1">
+                    <div>
+                      <p className="text-sm font-medium text-[#101828]">
+                        Construction Progress
+                      </p>
+                      <p className="text-xs text-[#6A7282]">
+                        Foundation Work
+                      </p>
+                    </div>
+                    <p className="text-orange-600 font-bold text-lg">
+                      25%
+                    </p>
                   </div>
-                  <p className="text-right text-sm font-semibold mt-1">35%</p>
+
+                  <div className="h-2 bg-orange-100 rounded-full mt-2">
+                    <div className="h-2 bg-orange-500 rounded-full w-[25%]" />
+                  </div>
+
+                  <div className="flex justify-between text-xs text-[#6A7282] mt-2">
+                    <span>Started: Jun 2025</span>
+                    <span>Expected: Jan 2027</span>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 text-sm">
+                {/* MONTHLY / MIN INVEST */}
+                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-gray-500">Min Investment</p>
-                    <p className="font-semibold">$10K</p>
+                    <p className="text-sm text-[#6A7282]">Monthly Income</p>
+                    <p className="text-green-600 font-semibold text-lg">
+                      4.5%
+                    </p>
                   </div>
                   <div>
-                    <p className="text-gray-500">Monthly Income</p>
-                    <p className="font-semibold text-green-600">2.5%</p>
+                    <p className="text-sm text-[#6A7282]">Min. Investment</p>
+                    <p className="font-semibold text-lg text-[#101828]">
+                      {p.tokenPrice}
+                    </p>
                   </div>
                 </div>
 
-                <button className="w-full py-2 rounded-xl bg-orange-500 text-white font-semibold">
+                {/* FUNDING PROGRESS */}
+                <div>
+                  <div className="flex justify-between text-sm text-[#6A7282] mb-1">
+                    <span>Funding Progress</span>
+                    <span>25.0%</span>
+                  </div>
+
+                  <div className="h-2 bg-gray-200 rounded-full">
+                    <div className="h-2 bg-purple-600 rounded-full w-[25%]" />
+                  </div>
+
+                  <div className="flex justify-between text-xs text-[#6A7282] mt-1">
+                    <span>$0.95M raised</span>
+                    <span>98 investors</span>
+                  </div>
+                </div>
+
+                {/* PROPERTY DETAILS */}
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div className="bg-[#F9FAFB] rounded-xl py-3">
+                    <p className="text-xs text-[#6A7282]">Bedrooms</p>
+                    <p className="font-semibold text-sm text-[#101828]">{p.beds}</p>
+                  </div>
+                  <div className="bg-[#F9FAFB] rounded-xl py-3">
+                    <p className="text-xs text-[#6A7282]">Bathrooms</p>
+                    <p className="font-semibold text-sm text-[#101828]">{p.baths}</p>
+                  </div>
+                  <div className="bg-[#F9FAFB] rounded-xl py-3">
+                    <p className="text-xs text-[#6A7282]">Area</p>
+                    <p className="font-semibold text-sm text-[#101828]">{p.area}</p>
+                  </div>
+                </div>
+
+                {/* DURATION / EXIT */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-[#F0FDF4] rounded-xl p-3">
+                    <p className="text-xs text-[#6A7282]">Duration</p>
+                    <p className="font-semibold text-green-600">
+                      20 months
+                    </p>
+                  </div>
+                  <div className="bg-[#EFF6FF] rounded-xl p-3">
+                    <p className="text-xs text-[#6A7282]">Exit Option</p>
+                    <p className="font-semibold text-blue-600">
+                      Available
+                    </p>
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <button className="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold">
                   View Progress & Invest →
                 </button>
               </div>
             </div>
           );
+
+
         })}
       </div>
     </div>
