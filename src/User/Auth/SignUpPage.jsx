@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { appConfig } from "../../config/appConfig";
 import loginimg from "../../assets/userImages/images/loginimg.webp";
 import logo from "../../assets/userImages/Logo/logo_lght.png";
+import countries from "../../Common/contry.json";
 
 const SignUpPage = () => {
   const [searchParams] = useSearchParams();
@@ -42,7 +43,8 @@ const SignUpPage = () => {
   const validate = () => {
     const newErrors = {};
 
-    if (!formData.firstName.trim()) newErrors.firstName = "First name is required";
+    if (!formData.firstName.trim())
+      newErrors.firstName = "First name is required";
     if (!formData.lastName.trim()) newErrors.lastName = "Last name is required";
 
     if (!formData.email.trim()) newErrors.email = "Email is required";
@@ -79,7 +81,8 @@ const SignUpPage = () => {
     }
 
     const data = {
-      sponsor_id: formData.referral.trim() || appConfig.defaultReferral || "URWA00001",
+      sponsor_id:
+        formData.referral.trim() || appConfig.defaultReferral || "URWA00001",
       position: formData.position || undefined,
       first_name: formData.firstName,
       last_name: formData.lastName,
@@ -91,10 +94,16 @@ const SignUpPage = () => {
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${appConfig.baseURL}/user/auth/signup`, data);
+      const response = await axios.post(
+        `${appConfig.baseURL}/user/auth/signup`,
+        data
+      );
       const result = response.data;
 
-      toast.success(result.message || "Signup successful! Redirecting to OTP verification...");
+      toast.success(
+        result.message ||
+          "Signup successful! Redirecting to OTP verification..."
+      );
 
       // Navigate to OTP page with email, user_id and type
       setTimeout(() => {
@@ -102,9 +111,9 @@ const SignUpPage = () => {
           state: {
             email: formData.email,
             user_id: result.user_id,
-            type: "signup"
+            type: "signup",
           },
-          replace: true
+          replace: true,
         });
       }, 1200);
     } catch (error) {
@@ -113,7 +122,9 @@ const SignUpPage = () => {
       setErrors((prev) => ({
         ...prev,
         email: errorMessage.includes("email") ? errorMessage : prev.email,
-        password: errorMessage.includes("password") ? errorMessage : prev.password,
+        password: errorMessage.includes("password")
+          ? errorMessage
+          : prev.password,
       }));
     } finally {
       setIsLoading(false);
@@ -123,7 +134,11 @@ const SignUpPage = () => {
   return (
     <div className="w-full h-fit md:h-screen overflow-hidden shadow-xl flex flex-col-reverse md:flex-row">
       <div className="w-full h-screen md:w-1/2 bg-[#1a152d] relative">
-        <img src={loginimg} alt="Join Community" className="w-full h-full object-cover" />
+        <img
+          src={loginimg}
+          alt="Join Community"
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-black/0 flex flex-col justify-between p-6">
           <Link
             to="/"
@@ -156,9 +171,12 @@ const SignUpPage = () => {
           <div className="mb-5">
             <img src={logo} className="w-40" alt="Logo" />
           </div>
-          <h2 className="text-3xl font-bold mb-4 text-gray-800">Create your account</h2>
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">
+            Create your account
+          </h2>
           <p className="text-sm text-gray-600 mb-6">
-            Join us and get started on your journey. Fill in the details below to sign up.
+            Join us and get started on your journey. Fill in the details below
+            to sign up.
           </p>
 
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
@@ -175,7 +193,6 @@ const SignUpPage = () => {
                 aria-label="Referral code input"
               />
             </div>
-            
 
             {/* First Name & Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -186,9 +203,13 @@ const SignUpPage = () => {
                   value={formData.firstName}
                   onChange={handleChange}
                   placeholder="First Name"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.firstName ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.firstName ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.firstName ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.firstName
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="First name input"
                 />
@@ -205,9 +226,13 @@ const SignUpPage = () => {
                   value={formData.lastName}
                   onChange={handleChange}
                   placeholder="Last Name"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.lastName ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.lastName ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.lastName ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.lastName
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="Last name input"
                 />
@@ -228,9 +253,11 @@ const SignUpPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.email ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.email ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.email ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.email ? "focus:ring-red-500" : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="Email input"
                 />
@@ -247,9 +274,11 @@ const SignUpPage = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Mobile Number"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.phone ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.phone ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.phone ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.phone ? "focus:ring-red-500" : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="Phone number input"
                 />
@@ -263,53 +292,61 @@ const SignUpPage = () => {
 
             {/* Country */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <select
-                name="country"
-                value={formData.country}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.country ? "border-red-500" : "border-gray-300"
-                  } focus:outline-none focus:ring-2 ${errors.country ? "focus:ring-red-500" : "focus:ring-blue-700"
+              <div>
+                <select
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.country ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.country
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
                   }`}
-                disabled={isLoading}
-                aria-label="Country select"
-              >
-                <option value="">Select Country</option>
-                <option value="India">India</option>
-                <option value="USA">USA</option>
-                <option value="UK">UK</option>
-                <option value="Canada">Canada</option>
-                <option value="Australia">Australia</option>
-              </select>
-              {errors.country && (
-                <p className="text-red-500 text-xs mt-1" role="alert">
-                  {errors.country}
-                </p>
-              )}
-            </div>
+                  disabled={isLoading}
+                  aria-label="Country select"
+                >
+            
+                  <option value="">Select Country</option>
+                  {countries.map((country, index) => (
+                    <option key={index} value={country.name}>
+                      {country.name}
+                    </option>
+                  ))}
+                </select>
+                {errors.country && (
+                  <p className="text-red-500 text-xs mt-1" role="alert">
+                    {errors.country}
+                  </p>
+                )}
+              </div>
 
-            <div>
-              <select
-                name="position"
-                value={formData.position}
-                onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.position ? "border-red-500" : "border-gray-300"
-                  } focus:outline-none focus:ring-2 ${errors.position ? "focus:ring-red-500" : "focus:ring-blue-700"
+              <div>
+                <select
+                  name="position"
+                  value={formData.position}
+                  onChange={handleChange}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.position ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.position
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
                   }`}
-                disabled={isLoading}
-                aria-label="Position select"
-              >
-                <option value="">Select Position (Optional)</option>
-                <option value="left">Left</option>
-                <option value="right">Right</option>
-              </select>
-              {errors.position && (
-                <p className="text-red-500 text-xs mt-1" role="alert">
-                  {errors.position}
-                </p>
-              )}
-            </div>
-
+                  disabled={isLoading}
+                  aria-label="Position select"
+                >
+                  <option value="">Select Position (Optional)</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+                {errors.position && (
+                  <p className="text-red-500 text-xs mt-1" role="alert">
+                    {errors.position}
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Password & Confirm Password */}
@@ -321,9 +358,13 @@ const SignUpPage = () => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Password"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.password ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.password ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.password ? "border-red-500" : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.password
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="Password input"
                 />
@@ -331,8 +372,9 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   disabled={isLoading}
-                  className={`absolute right-3 top-4 text-gray-600 text-lg hover:text-gray-800 transition-colors ${isLoading ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
+                  className={`absolute right-3 top-4 text-gray-600 text-lg hover:text-gray-800 transition-colors ${
+                    isLoading ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -350,9 +392,15 @@ const SignUpPage = () => {
                   value={formData.reenterpassword}
                   onChange={handleChange}
                   placeholder="Repeat Password"
-                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${errors.reenterpassword ? "border-red-500" : "border-gray-300"
-                    } focus:outline-none focus:ring-2 ${errors.reenterpassword ? "focus:ring-red-500" : "focus:ring-blue-700"
-                    }`}
+                  className={`w-full px-4 py-3 rounded-md bg-gray-50 text-gray-800 border ${
+                    errors.reenterpassword
+                      ? "border-red-500"
+                      : "border-gray-300"
+                  } focus:outline-none focus:ring-2 ${
+                    errors.reenterpassword
+                      ? "focus:ring-red-500"
+                      : "focus:ring-blue-700"
+                  }`}
                   disabled={isLoading}
                   aria-label="Confirm password input"
                 />
@@ -360,9 +408,14 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowReenterPassword((prev) => !prev)}
                   disabled={isLoading}
-                  className={`absolute right-3 top-4 text-gray-600 text-lg hover:text-gray-800 transition-colors ${isLoading ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
-                  aria-label={showReenterPassword ? "Hide confirm password" : "Show confirm password"}
+                  className={`absolute right-3 top-4 text-gray-600 text-lg hover:text-gray-800 transition-colors ${
+                    isLoading ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
+                  aria-label={
+                    showReenterPassword
+                      ? "Hide confirm password"
+                      : "Show confirm password"
+                  }
                 >
                   {showReenterPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
@@ -376,8 +429,9 @@ const SignUpPage = () => {
 
             <button
               type="submit"
-              className={`w-full py-3 rounded-md bg-gradient-to-br from-blue-500 to-blue-700 text-white hover:opacity-90 transition-colors font-semibold ${isLoading ? "opacity-50 cursor-not-allowed" : ""
-                }`}
+              className={`w-full py-3 rounded-md bg-gradient-to-br from-blue-500 to-blue-700 text-white hover:opacity-90 transition-colors font-semibold ${
+                isLoading ? "opacity-50 cursor-not-allowed" : ""
+              }`}
               disabled={isLoading}
               aria-label="Sign up button"
             >
