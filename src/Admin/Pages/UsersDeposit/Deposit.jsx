@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -40,8 +39,8 @@ const Deposit = () => {
     const newErrors = {};
     if (!formData.userId.trim()) {
       newErrors.userId = "User ID is required";
-    } else if (!/^[0-9a-fA-F]{24}$/.test(formData.userId.trim())) {
-      newErrors.userId = "Invalid User ID format";
+    } else if (!/^URWA\d{5}$/.test(formData.userId.trim())) { // Optional: Validate "URWAXXXXX" format (5 digits)
+      newErrors.userId = "Invalid User ID format (expected: URWA followed by 5 digits)";
     }
     if (!formData.amount) {
       newErrors.amount = "Amount is required";
@@ -94,7 +93,7 @@ const Deposit = () => {
                 } px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all duration-300 shadow-sm hover:shadow-md`}
               disabled={isPending}
               required
-              placeholder="Enter 24-character User ID"
+              placeholder="Enter User ID (e.g., URWA00001)"
               aria-invalid={!!errors.userId}
               aria-describedby={errors.userId ? "userId-error" : undefined}
             />
