@@ -1,286 +1,495 @@
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-toastify";
-import axios from "axios";
-import { appConfig } from "../../config/appConfig";
-import SkeletonLoader from "../Components/Comman/Skeletons";
-import { useDemoMode } from "../Contexts/DemoModeContext";
-import { getDemoData } from "../Data/demoData";
 
-const fetchPlans = async () => {
-  const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
-  if (!token) throw new Error("No authentication token found. Please log in.");
+import { AiOutlineHome } from "react-icons/ai";
+import { BiDollarCircle } from "react-icons/bi";
+import { PiFlaskBold } from "react-icons/pi";
 
-  const response = await axios.get(`${appConfig.baseURL}/user/package/allDetails`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  return response.data.data.map((plan) => ({
-    name: plan.name,
-    amount: plan.investment,
-    roi: `${plan.dailyROI.toFixed(1)}%`,
-    stakingDays: "5 days",
-    lockPeriod: `${plan.lockingPeriodDays} days`,
-  }));
+import one from '../../assets/userImages/images/invest plan/1.png'
+import two from '../../assets/userImages/images/invest plan/2.jpg'
+import three from '../../assets/userImages/images/invest plan/1.png'
+
+/* ================= TABS ================= */
+
+const TABS = [
+  { key: "readymade", label: "Readymade Project", des: "Fixed rental income", icon: <AiOutlineHome /> },
+  { key: "tokenized", label: "Tokenized Project", des: "Blockchain ownership", icon: <BiDollarCircle /> },
+  { key: "construction", label: "Under Construction", des: "Secured income during build", icon: <PiFlaskBold /> },
+];
+
+/* ================= STATS ================= */
+
+const STATS_BY_TAB = {
+  readymade: [
+    {
+      label: "Total Properties",
+      value: "248",
+      sub: "Available for investment",
+      bg: "bg-gradient-to-br from-[#2B7FFF] to-[#155DFC]",
+    },
+    {
+      label: "Avg. APR",
+      value: "11.2%",
+      sub: "Annual return rate",
+      bg: "bg-gradient-to-br from-[#00C950] to-[#00A63E]",
+    },
+    {
+      label: "Total Invested",
+      value: "$24.5M",
+      sub: "Platform wide",
+      bg: "bg-gradient-to-br from-[#AD46FF] to-[#9810FA]",
+    },
+    {
+      label: "Active Investors",
+      value: "1,842",
+      sub: "Verified users",
+      bg: "bg-gradient-to-br from-[#FF6900] to-[#F54900]",
+    },
+  ],
+
+  tokenized: [
+    {
+      label: "Total Properties",
+      value: "3",
+      sub: "Tokenized on blockchain",
+      bg: "bg-gradient-to-br from-[#AD46FF] to-[#9810FA]",
+    },
+    {
+      label: "Market Cap",
+      value: "$14.3M",
+      sub: "Total value locked",
+      bg: "bg-gradient-to-br from-[#2B7FFF] to-[#155DFC]",
+    },
+    {
+      label: "Avg. Appreciation",
+      value: "$18.5M",
+      sub: "Token price growth",
+      bg: "bg-gradient-to-br from-[#00C950] to-[#00A63E]",
+    },
+    {
+      label: "24h Volume",
+      value: "$365K",
+      sub: "Trading activity",
+      bg: "bg-gradient-to-br from-[#FF6900] to-[#F54900]",
+    },
+  ],
+
+  construction: [
+    {
+      label: "Total Properties",
+      value: "248",
+      sub: "Available for investment",
+      bg: "bg-gradient-to-br from-[#2B7FFF] to-[#155DFC]",
+    },
+    {
+      label: "Avg. APR",
+      value: "11.2%",
+      sub: "Annual return rate",
+      bg: "bg-gradient-to-br from-[#00C950] to-[#00A63E]",
+    },
+    {
+      label: "Total Invested",
+      value: "$24.5M",
+      sub: "Platform wide",
+      bg: "bg-gradient-to-br from-[#AD46FF] to-[#9810FA]",
+    },
+    {
+      label: "Active Investors",
+      value: "1842",
+      sub: "Verified users",
+      bg: "bg-gradient-to-br from-[#FF6900] to-[#F54900]",
+    },
+  ],
 };
 
-const fetchWalletBalance = async () => {
-  const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
-  if (!token) throw new Error("No authentication token found. Please log in.");
+import { FiArrowUpRight } from "react-icons/fi";
+import { IoTrendingUpOutline } from "react-icons/io5";
+import { LuLock } from "react-icons/lu";
 
-  const response = await axios.get(`${appConfig.baseURL}/user/wallet`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  return response.data.data.depositWallet || 0;
-};
+/* ================= PROPERTIES ================= */
 
-const Investments = () => {
-  const [selectedPlan, setSelectedPlan] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [loadingBtn, setLoadingBtn] = useState(null); // yes | no | null
-  const queryClient = useQueryClient();
-  const { isDemoMode } = useDemoMode();
+import { FiUsers } from "react-icons/fi";
 
-  // ✅ Plans query with caching
-  const {
-    data: plans = [],
-    isLoading: plansLoading,
-    error: plansError,
-  } = useQuery({
-    queryKey: ["plans"],
-    queryFn: fetchPlans,
-    staleTime: 1000 * 60 * 2, // 2 min fresh
-    cacheTime: 1000 * 60 * 5, // 5 min cache
-    enabled: !isDemoMode, // Disable API call in demo mode
-  });
 
-  // ✅ Wallet balance query with caching
-  const {
-    data: walletBalance = 0,
-    isLoading: walletLoading,
-    error: walletError,
-  } = useQuery({
-    queryKey: ["walletBalance"],
-    queryFn: fetchWalletBalance,
-    staleTime: 1000 * 60 * 2,
-    cacheTime: 1000 * 60 * 5,
-    enabled: !isDemoMode, // Disable API call in demo mode
-  });
 
-  // Use demo data if demo mode is active
-  const displayPlans = isDemoMode ? getDemoData("investments").plans : plans;
-  const displayBalance = isDemoMode ? getDemoData("investments").walletBalance : walletBalance;
+const PROPERTIES = [
+  {
+    id: 1,
+    category: "readymade",
+    title: "Manhattan Tower Residence",
+    location: "Manhattan, New York",
+    risk: "Medium Risk",
+    deal: "🔥 Hot Deal",
+    rate: "+8.3% 24h",
+    value: "3.00M",
+    tokenPrice: "12.50",
+    investment: "10,000",
+    slots: 147,
+    slotsfilled: "51.0",
+    progress: "153 / 300 slots",
+    tokenperslot: "1,000",
+    beds: 3,
+    baths: 2,
+    area: "150",
+    growth: "15–25",
+    image: one,
+  },
+  {
+    id: 2,
+    category: "tokenized",
+    title: "Beverly Hills Estate",
+    location: "Beverly Hills, California",
+    risk: "Low Risk",
+    value: "$5.00M",
+    tokenPrice: "$28.75",
+    slots: 68,
+    progress: "132 / 200 slots",
+    beds: 5,
+    baths: 4,
+    area: "450m²",
+    growth: "20–30%",
+    image: two,
+  },
+  {
+    id: 3,
+    category: "construction",
+    title: "Miami Beach Condo",
+    location: "Miami Beach, Florida",
+    risk: "Medium-Low Risk",
+    value: "$1.50M",
+    tokenPrice: "$5.80",
+    slots: 225,
+    progress: "75 / 300 slots",
+    beds: 2,
+    baths: 2,
+    area: "120m²",
+    growth: "30–40%",
+    image: three,
+  },
+];
 
-  const handleInvestClick = (plan) => {
-    setSelectedPlan(plan);
-    setShowModal(true);
-  };
+export default function Investments() {
+  const [activeTab, setActiveTab] = useState("readymade");
 
-  const confirmPurchase = async () => {
-    if (!selectedPlan) return;
-    setLoadingBtn("yes");
+  const activeStats = STATS_BY_TAB[activeTab] || [];
 
-    try {
-      const token = localStorage.getItem("authToken") || sessionStorage.getItem("authToken");
-      if (!token) {
-        toast.error("No authentication token found. Please log in.");
-        setShowModal(false);
-        return;
-      }
 
-      const response = await axios.post(
-        `${appConfig.baseURL}/user/package/select`,
-        { packageName: selectedPlan.name },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+  const filtered = PROPERTIES.filter(
+    (item) => item.category === activeTab
+  );
 
-      const { packageName, stakeId, amount } = response.data.data;
-      toast.success(
-        `${packageName} Plan Purchased Successfully! Stake ID: ${stakeId} (Amount: $${amount.toLocaleString()})`
-      );
-
-      setShowModal(false);
-
-      // ✅ Refetch wallet balance after purchase
-      queryClient.invalidateQueries(["walletBalance"]);
-    } catch (error) {
-      console.error("Error selecting package:", error.response?.data || error.message);
-      if (error.response?.status === 400) {
-        toast.error(error.response.data.message || "Insufficient funds or invalid request.");
-      } else if (error.response?.status === 401) {
-        toast.error("Session expired. Please log in again.");
-        localStorage.removeItem("authToken");
-        sessionStorage.removeItem("authToken");
-      }
-      setShowModal(false);
-    } finally {
-      setLoadingBtn(null);
-    }
-  };
-
-  const cancelPurchase = () => {
-    setLoadingBtn("no");
-    setTimeout(() => {
-      toast.error("Purchase Cancelled.");
-      setShowModal(false);
-      setLoadingBtn(null);
-    }, 1000);
-  };
-
-  const loading = plansLoading || walletLoading;
-  const error = plansError?.message || walletError?.message;
+  
 
   return (
-    <>
-      {/* Demo Mode Indicator */}
-      {/* {isDemoMode && (
-        <div className="mb-4 p-3 bg-blue-500/20 border border-blue-500/30 rounded-lg">
-          <p className="text-blue-400 text-sm">🚀 Demo Mode: Showing sample investment plans</p>
-        </div>
-      )} */}
-
-      <div className="mb-6 flex flex-col sm:flex-row justify-between items-center">
-        <h2 className="text-2xl text-blue-700 font-bold">Investment Plans</h2>
-        <div className="text-black text-lg font-semibold mt-2 sm:mt-0">
-          Deposit Wallet: ${displayBalance.toLocaleString()}
-        </div>
+    <div className="space-y-8 dmfont">
+      {/* ================= HEADER ================= */}
+      <div>
+        <h2 className="text-3xl dmfont font-Medium text-[#101828] pb-2">Investment</h2>
+        <p className="text-[16px] font-Regular dmfont text-[#4A5565]">
+          Explore investment opportunities in real estate
+        </p>
       </div>
 
-      {/* Loading or Error State */}
-      {loading && !isDemoMode && (
-        <div className="overflow-auto rounded">
-          <SkeletonLoader variant="card2" />
-        </div>
-      )}
-      {error && !isDemoMode && <p className="text-center text-red-500">{error}</p>}
-
-      {/* Cards Grid */}
-      {(!loading || isDemoMode) && !error && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-gray-800">
-          {displayPlans.map((plan, index) => (
+      {/* ================= TABS ================= */}
+      <div className="flex gap-4 flex-wrap">
+        {TABS.map((tab) => (
+         <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`flex items-center gap-4 px-5 py-4  text-left transition-all duration-300
+              ${
+                activeTab === tab.key
+                  ? " text-[#155DFC] border-b-[1.54px] border-b-[#155DFC] "
+                  : " text-gray-600  hover:border-b-[1.54px] hover:border-b-[#155DFC]"
+              }`}
+          >
+            {/* LEFT ICON */}
             <div
-              key={index}
-              className="relative group p-[1px]  theme-card-style   border-gradient   hover:shadow-sm hover:shadow-[rgba(34,152,211,0.53)] transition-all duration-300"
+              className={`text-xl p-3 rounded-2xl flex-shrink-0 border-[0.5px] border-[#CECECE]
+                ${
+                  activeTab === tab.key
+                    ? "text-[#FFFFFF] bg-gradient-to-r from-[#2460F5] to-[#3B1DDA]"
+                    : "text-[#898989] bg-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-gradient-to-r hover:from-[#2460F5] hover:to-[#3B1DDA]"
+                }
+              `}
             >
-              <div className="relative rounded-xl theme-card-style h-full p-6 flex flex-col justify-between">
+              {tab.icon}
+            </div>
 
+            {/* RIGHT CONTENT */}
+            <div className="flex flex-col">
+              <span className="font-semibold text-lg leading-tight">
+                {tab.label}
+              </span>
+              <p className="text-sm text-[#6A7282]">
+                {tab.des}
+              </p>
+            </div>
+          </button>
+        ))}
+      </div>
 
-                <div className="text-xs uppercase font-semibold bg-gradient-to-r from-blue-700 to-violet-700 text-white px-3 py-1 rounded-full w-max mb-4">
-                  Most Popular
+      {/* ================= STATS ================= */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4">
+        {activeStats.map((stat, i) => (
+          <div
+            key={i}
+            className={`${stat.bg} text-white rounded-xl p-6`}
+          >
+            <p className="text-sm font-Regular pb-2">{stat.label}</p>
+            <h3 className="text-3xl font-SemiBold pb-2">{stat.value}</h3>
+            <p className="text-sm font-Regular">{stat.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* ================= PROPERTY GRID ================= */}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        {filtered.map((p) => {
+          /* ================= READYMAD ================= */
+          if (activeTab === "readymade") {
+            return (
+              <div
+                key={p.id}
+                className="bg-white rounded-2xl shadow border border-[#E5E7EB] overflow-hidden"
+              >
+                {/* ================= IMAGE ================= */}
+                <div className="relative">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="h-[224px] w-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    {/* Risk */}
+                    <span className="bg-[#FFFFFFF2] text-[#101828] text-xs px-3 py-1 rounded-full">
+                      {p.risk}
+                    </span>
+
+                    {/* Hot Deal */}
+                    <span className="bg-gradient-to-r from-[#FF6900] to-[#FB2C36] text-white text-xs px-3 py-1 rounded-full flex items-center gap-1">
+                      {p.deal}
+                    </span>
+
+                  </div>
+
+                  {/* 24h */}
+                  <span className="absolute top-3 right-3 bg-[#00C950E5] text-white text-xs px-3 py-1 rounded-full">
+                    {p.rate}
+                  </span>
+
+                  {/* Title overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                    <h3 className="text-white font-semibold text-xl leading-tight">
+                      {p.title}
+                    </h3>
+                    <p className="text-white/90 text-sm">{p.location}</p>
+                  </div>
                 </div>
 
-                <div className="z-10 space-y-1 mb-6">
-                  <h2 className="text-xl uppercase font-semibold tracking-wider">{plan.name}</h2>
-                  <p className="text-4xl font-extrabold text-blue-400">
-                    ${plan.amount.toLocaleString()}
-                  </p>
+                {/* ================= CONTENT ================= */}
+                <div className="p-2 space-y-5">
+                  {/* VALUE */}
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-xs text-[#6A7282] mb-1">Total Value</p>
+                      <p className="text-lg font-semibold text-[#101828]">
+                        ${p.value}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6A7282] mb-1">
+                        Current Token Price
+                      </p>
+                      <p className="text-lg font-semibold text-[#101828]">
+                        ${p.tokenPrice}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* ================= INVESTMENT SLOTS ================= */}
+                  <div className="bg-gradient-to-br from-[#EFF6FF] to-[#FAF5FF] border border-[#DBEAFE] rounded-2xl p-4 space-y-3">
+                    <div className="flex justify-between items-center ">
+                      <div className="flex  gap-4 justify-between items-center">
+                        <div className="rounded-lg  p-2 bg-gradient-to-br from-[#2B7FFF] to-[#9810FA] text-white text-md"><FiUsers /></div>
+                        <div className="">
+                          <p className="text-sm font-SemiBold text-[#101828]">
+                            Investment Slots
+                          </p>
+                          <p className="text-xs text-[#4A5565]">
+                            ${p.investment} per slot
+                          </p>
+                        </div>
+                      </div>
+                      <div className="gap-2">
+                        <p className="text-blue-600 text-right font-semibold text-sm">
+                          {p.slots}
+                        </p>
+                        <p className="text-[#4A5565] text-xs">
+                          available
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Progress */}
+                    <div>
+                      <div className="flex justify-between text-xs text-[#4A5565] mb-1">
+                        <span>Slots Filled</span>
+                        <span>{p.slotsfilled}%</span>
+                      </div>
+
+                      <div className="h-2 bg-[#E5E7EB] rounded-full">
+                        <div className="h-2 bg-gradient-to-r from-[#2B7FFF] to-[#9810FA] rounded-full w-[51%]" />
+                      </div>
+
+                      <div className="flex justify-between text-xs text-[#6A7282] mt-1">
+                        <span>{p.progress}</span>
+                        <span>{p.tokenperslot} tokens/slot</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ================= PROPERTY DETAILS ================= */}
+                  <div className="grid grid-cols-3 text-center">
+                    <div>
+                      <p className="text-xs text-[#6A7282]">Bedrooms</p>
+                      <p className="font-semibold text-sm text-[#101828]">{p.beds}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6A7282]">Bathrooms</p>
+                      <p className="font-semibold text-sm text-[#101828]">{p.baths}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6A7282]">Area</p>
+                      <p className="font-semibold text-sm text-[#101828]">{p.area}m²</p>
+                    </div>
+                  </div>
+
+                  {/* ================= TAGS ================= */}
+                  <div className="flex gap-4 justify-between">
+                    <div className="bg-[#F0FDF4] rounded-xl p-3 flex items-center gap-3 w-1/2">                      
+                      {/* Left Icon */}
+                      <div className="text-green-600 text-xl">
+                        <IoTrendingUpOutline />
+                      </div>
+                      {/* Right Content */}
+                      <div className="flex flex-col">
+                        <div className="bg-green-50 text-[#4A5565] text-sm py-1 rounded-lg flex items-left w-fit">
+                          Exp. Growth
+                        </div>
+                        <p className="font-semibold mt-1 text-sm  text-[#008236]">{p.growth}%</p>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#EFF6FF] rounded-xl p-3 flex items-center gap-3 w-1/2">
+                      <div className="text-[#155DFC] text-xl"><LuLock /></div>
+                      <div className="flex flex-col">
+                        <div className=" bg-green-50 text-[#4A5565] text-sm py-1 rounded-lg flex items-left w-fit">
+                          Transferable 
+                        </div>
+                        <p className="font-semibold mt-1 text-sm text-[#1447E6]">Yes</p>
+                      </div> 
+                    </div>
+                  </div>
+
+                  {/* ================= CTA ================= */}
+                  <button className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] text-white text-md font-Medium flex items-center justify-center gap-2">
+                    View Details & Book Slot
+                    <FiArrowUpRight className="text-lg" />
+                  </button>
+
+                </div>
+              </div>
+
+             
+            );
+          }
+
+          /* ================= TOKENIZED ================= */
+          if (activeTab === "tokenized") {
+            return (
+              <div key={p.id} className="bg-white rounded-2xl shadow border overflow-hidden">
+                <div className="relative">
+                  <img src={p.image} className="h-48 w-full object-cover" />
+                  <span className="absolute top-3 left-3 bg-purple-600 text-white text-xs px-2 py-1 rounded">
+                    Ethereum
+                  </span>
+                  <span className="absolute top-3 right-3 bg-green-500 text-white text-xs px-2 py-1 rounded">
+                    +15.0%
+                  </span>
                 </div>
 
-                <ul className="text-sm text-gray-600 list-disc space-y-1 z-10 mb-6">
-                  <li>
-                    Daily ROI: <span className="text-gray-800 text-base font-medium">{plan.roi}</span>
-                  </li>
-                  <li>
-                    Staking Days:{" "}
-                    <span className="text-gray-800 font-medium">{plan.stakingDays}</span> (Excl. Sat/Sun)
-                  </li>
-                  <li>
-                    Locking Period: <span className="text-gray-800 font-medium">{plan.lockPeriod}</span>
-                  </li>
-                  <li>
-                    Cap: <span className="text-gray-800 font-medium">3x</span>
-                  </li>
-                </ul>
+                <div className="p-4 space-y-4">
+                  <h3 className="font-bold">{p.title}</h3>
+                  <p className="text-sm text-gray-500">{p.location}</p>
 
-                <button
-                  className="z-10 mt-auto w-full py-2 rounded-md text-white font-semibold bg-gradient-to-r from-blue-700 to-violet-700 hover:opacity-90 transition"
-                  onClick={() => handleInvestClick(plan)}
-                  disabled={plan.amount > displayBalance || isDemoMode}
-                  aria-label={`Invest in ${plan.name} plan for $${plan.amount.toLocaleString()}`}
-                >
-                  {isDemoMode ? "Demo Mode - View Only" : plan.amount > displayBalance ? "Insufficient Funds" : "Invest Now"}
+                  <p className="text-xl font-bold">{p.value}</p>
+
+                  <div className="grid grid-cols-2 gap-3 text-sm">
+                    <div className="bg-blue-50 p-2 rounded">
+                      <p className="text-gray-500">Token Price</p>
+                      <p className="font-semibold text-blue-600">{p.tokenPrice}</p>
+                    </div>
+                    <div className="bg-green-50 p-2 rounded">
+                      <p className="text-gray-500">Appreciation</p>
+                      <p className="font-semibold text-green-600">{p.growth}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button className="flex-1 border rounded-xl py-2">
+                      View Details
+                    </button>
+                    <button className="flex-1 bg-blue-600 text-white rounded-xl py-2">
+                      Buy Tokens
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          /* ================= CONSTRUCTION ================= */
+          return (
+            <div key={p.id} className="bg-white rounded-2xl shadow border overflow-hidden">
+              <div className="relative">
+                <img src={p.image} className="h-48 w-full object-cover" />
+                <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded">
+                  Under Construction
+                </span>
+              </div>
+
+              <div className="p-4 space-y-4">
+                <h3 className="font-bold">{p.title}</h3>
+                <p className="text-sm text-gray-500">{p.location}</p>
+
+                <div className="bg-orange-50 p-3 rounded">
+                  <p className="text-sm mb-1">Construction Progress</p>
+                  <div className="h-2 bg-gray-200 rounded">
+                    <div className="h-2 bg-orange-500 rounded w-[35%]" />
+                  </div>
+                  <p className="text-right text-sm font-semibold mt-1">35%</p>
+                </div>
+
+                <div className="grid grid-cols-2 text-sm">
+                  <div>
+                    <p className="text-gray-500">Min Investment</p>
+                    <p className="font-semibold">$10K</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500">Monthly Income</p>
+                    <p className="font-semibold text-green-600">2.5%</p>
+                  </div>
+                </div>
+
+                <button className="w-full py-2 rounded-xl bg-orange-500 text-white font-semibold">
+                  View Progress & Invest →
                 </button>
               </div>
             </div>
-          ))}
-        </div>
-      )}
-
-      {/* Confirmation Modal */}
-      {showModal && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-          <div className="theme-card-style border-gradient text-gray-800 max-w-md w-full rounded-xl p-6 shadow-lg">
-            <h2 className="text-xl font-bold mb-4 text-center">Confirm Investment</h2>
-            <p className="text-sm text-center text-gray-600 mb-6">
-              Are you sure you want to purchase the{" "}
-              <span className="font-semibold text-blue-400">{selectedPlan.name}</span> plan for $
-              {selectedPlan.amount.toLocaleString()}?
-            </p>
-            <div className="flex justify-center gap-4">
-              {/* YES BUTTON */}
-              <button
-                onClick={confirmPurchase}
-                className={`px-4 py-2 rounded-md font-semibold flex items-center justify-center w-24
-                  bg-gradient-to-r from-[#2298D3] to-[#05CE99] hover:opacity-90 
-                  ${loadingBtn === "yes" ? "opacity-50 cursor-not-allowed" : ""}`}
-                disabled={loadingBtn === "yes"}
-                aria-label="Confirm purchase"
-              >
-                {loadingBtn === "yes" ? (
-                  <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8v8H4z"
-                    />
-                  </svg>
-                ) : (
-                  "Yes"
-                )}
-              </button>
-
-              {/* NO BUTTON */}
-              <button
-                onClick={cancelPurchase}
-                className={`px-4 py-2 rounded-md font-semibold flex items-center justify-center w-24
-                  bg-white/10 border border-white/20 hover:bg-white/20
-                  ${loadingBtn === "no" ? "opacity-50 cursor-not-allowed" : ""}`}
-                disabled={loadingBtn === "no"}
-                aria-label="Cancel purchase"
-              >
-                {loadingBtn === "no" ? (
-                  <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8v8H4z"
-                    />
-                  </svg>
-                ) : (
-                  "No"
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+          );
+        })}
+      </div>
+    </div>
   );
-};
-
-export default Investments;
+}
