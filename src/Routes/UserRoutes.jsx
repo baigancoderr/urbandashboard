@@ -26,6 +26,7 @@ const Deposit = lazy(() => import('../User/Pages/Deposit'));
 const DepositReport = lazy(() => import('../User/Pages/DepositReport'));
 const Wallets = lazy(() => import('../User/Pages/Wallets'));
 const Investments = lazy(() => import('../User/Pages/Investments'));
+// const TokenizedPlanDetail = lazy(() => import('../User/Pages/InvestmentDetailsPages/TokenizedDetails'));
 const ActivePlans = lazy(() => import('../User/Pages/ActivePlans'));
 const InvestmentReport = lazy(() => import('../User/Pages/InvestmentReport'));
 const Swap = lazy(() => import('../User/Pages/Swap'));
@@ -165,6 +166,14 @@ const UserRoutes = () => {
                   </Suspense>
                 }
               />
+              {/* <Route
+                path="investments/tokenized/:id"
+                element={
+                  <Suspense fallback={<UserLoader />}>
+                    <TokenizedPlanDetail />
+                  </Suspense>
+                }
+              /> */}
               <Route
                 path="active-plan"
                 element={

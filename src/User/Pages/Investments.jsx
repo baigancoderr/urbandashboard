@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import { AiOutlineHome } from "react-icons/ai";
 import { BiDollarCircle } from "react-icons/bi";
 import { PiFlaskBold } from "react-icons/pi";
@@ -104,11 +104,12 @@ const STATS_BY_TAB = {
 import { FiArrowUpRight } from "react-icons/fi";
 import { IoTrendingUpOutline } from "react-icons/io5";
 import { LuLock } from "react-icons/lu";
-
-/* ================= PROPERTIES ================= */
-
+import { IoLocationOutline } from "react-icons/io5";
+import { AiTwotoneCheckCircle } from "react-icons/ai";
+import { IoAnalyticsOutline } from "react-icons/io5";
 import { FiUsers } from "react-icons/fi";
-
+import { FaRegClock } from "react-icons/fa";
+import { FaRegCircleCheck } from "react-icons/fa6";
 
 
 const PROPERTIES = [
@@ -122,15 +123,16 @@ const PROPERTIES = [
     rate: "+8.3% 24h",
     value: "3.00M",
     tokenPrice: "12.50",
-    investment: "10,000",
+    investment: "10,000 per slot",
     slots: 147,
     slotsfilled: "51.0",
     progress: "153 / 300 slots",
     tokenperslot: "1,000",
     beds: 3,
     baths: 2,
-    area: "150",
+    area: "150m²",
     growth: "15–25",
+    transferable: "Yes",
     image: one,
   },
 {
@@ -138,22 +140,17 @@ const PROPERTIES = [
   category: "tokenized",
   title: "Beverly Hills Estate",
   location: "Beverly Hills, California",
-  // Badges
-  risk: "Low Risk",
   chain: "Ethereum",  
-  growth: "20–30%",    
+  growth: "+25.0",    
   image: two,
-  // Pricing
-  value: "$5.00M",
-  tokenPrice: "$28.75",
-  // Token stats
-  slots: 68000, 
+  value: "5,000,000",
+  tokenPrice: "28.75",
+  mininvest: "288",
+  avaitoken: 68000, 
   tokenHolders: 215, 
-  volume24h: "$98K",  
+  volume: "98K",  
   minInvestment: "$288", 
-  // Progress
   progress: "132 / 200 slots",
-  // Property details
   beds: 5,
   baths: 4,
   area: "450m²",
@@ -162,19 +159,50 @@ const PROPERTIES = [
   {
   id: 3,
   category: "construction",
-  title: "Miami Beach Condo",
-  location: "Miami Beach, Florida",
+  title: "Lakeside Luxury Apartments",
+  location: "Orlando, Florida",
+  construction: "Under Construction",
   risk: "Medium-Low Risk",
-  value: "$1.50M",
-  tokenPrice: "$5.80",
-  slots: 225,
-  progress: "75 / 300 slots",
+  constructionprogress: "Foundation Work",
+  started: "Jun 2025",
+  Expected: "Jan 2027",
+  constructionPercent: 18,
+  monincome: "4.5",
+  tokenPrice: "8K",
+  fundingpro: "25.0",
+  raised : "0.95M",
+  investors: "98",
   beds: 2,
   baths: 2,
   area: "120m²",
-  growth: "30–40%",
+  duration: "20 months",
+  exit: "Available",
   image: three,
 },
+  {
+  id: 4,
+  category: "construction",
+  title: "Skyline Towers Downtown",
+  location: "Downtown Seattle, WA",
+  construction: "Under Construction",
+  risk: "Medium Risk",
+  constructionprogress: "Foundation & Structure",
+  started: "Jan 2025",
+  Expected: "Dec 2026",
+  constructionPercent: 25,
+  monincome: "2.5",
+  tokenPrice: "10K",
+  fundingpro: "65.0",
+  raised : "3.25M",
+  investors: "198",
+  beds: 3,
+  baths: 2,
+  area: "180m²",
+  duration: "24 months",
+  exit: "Available",
+  image: three,
+},
+
 
 ];
 
@@ -187,6 +215,8 @@ export default function Investments() {
   const filtered = PROPERTIES.filter(
     (item) => item.category === activeTab
   );
+
+  const navigate = useNavigate();
 
   
 
@@ -328,7 +358,7 @@ export default function Investments() {
                             Investment Slots
                           </p>
                           <p className="text-xs text-[#4A5565]">
-                            ${p.investment} per slot
+                            ${p.investment} 
                           </p>
                         </div>
                       </div>
@@ -350,7 +380,11 @@ export default function Investments() {
                       </div>
 
                       <div className="h-2 bg-[#E5E7EB] rounded-full">
-                        <div className="h-2 bg-gradient-to-r from-[#2B7FFF] to-[#9810FA] rounded-full w-[51%]" />
+                        <div
+                          className="h-2 bg-gradient-to-r from-[#2B7FFF] to-[#9810FA] rounded-full transition-all duration-500"
+                          style={{ width: `${p.slotsfilled}%` }}
+                        />
+
                       </div>
 
                       <div className="flex justify-between text-xs text-[#6A7282] mt-1">
@@ -372,7 +406,7 @@ export default function Investments() {
                     </div>
                     <div>
                       <p className="text-xs text-[#6A7282]">Area</p>
-                      <p className="font-semibold text-sm text-[#101828]">{p.area}m²</p>
+                      <p className="font-semibold text-sm text-[#101828]">{p.area}</p>
                     </div>
                   </div>
 
@@ -388,7 +422,7 @@ export default function Investments() {
                         <div className="bg-green-50 text-[#4A5565] text-sm py-1 rounded-lg flex items-left w-fit">
                           Exp. Growth
                         </div>
-                        <p className="font-semibold mt-1 text-sm  text-[#008236]">{p.growth}%</p>
+                        <p className="font-semibold text-sm  text-[#008236]">{p.growth}%</p>
                       </div>
                     </div>
 
@@ -398,7 +432,7 @@ export default function Investments() {
                         <div className=" bg-green-50 text-[#4A5565] text-sm py-1 rounded-lg flex items-left w-fit">
                           Transferable 
                         </div>
-                        <p className="font-semibold mt-1 text-sm text-[#1447E6]">Yes</p>
+                        <p className="font-semibold text-sm text-[#1447E6]">{p.transferable}Yes</p>
                       </div> 
                     </div>
                   </div>
@@ -421,34 +455,37 @@ export default function Investments() {
             return (
              <div
               key={p.id}
-              className="bg-white rounded-3xl shadow-lg border border-[#E5E7EB] overflow-hidden"
+              className="bg-white rounded-3xl shadow-lg border border-[#F3F4F6] overflow-hidden"
             >
               {/* IMAGE */}
               <div className="relative">
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="h-[220px] w-full object-cover"
+                  className="h-[256px] w-full object-cover"
                 />
 
                 {/* Badges */}
-                <div className="absolute top-3 left-3 flex gap-2">
-                  <span className="bg-green-500 text-white text-xs px-3 py-1 rounded-full font-medium">
-                    ↑ {p.growth}
+                <div className="absolute top-3 left-3 flex flex-col gap-2">
+                  <span className="inline-flex items-center gap-1 bg-gradient-to-r from-[#00C950] to-[#00A63E] text-white text-xs px-3 py-1 rounded-full font-medium">
+                    <IoTrendingUpOutline className="text-sm" />
+                    <span>{p.growth}%</span>
                   </span>
-                  <span className="bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-medium">
-                    Tokenized
+
+                  <span className="inline-flex items-center bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] text-white text-xs px-3 py-1 rounded-full font-medium">
+                    {p.chain}
                   </span>
                 </div>
 
+
                 {/* Wishlist */}
-                <button className="absolute top-3 right-3 bg-white rounded-full p-2 shadow">
+                <button className="absolute top-3 right-3 bg-white rounded-full p-1 shadow">
                   🤍
                 </button>
 
                 {/* Location */}
                 <div className="absolute bottom-3 left-3 text-white text-sm flex items-center gap-1">
-                  📍 {p.location}
+                  <IoLocationOutline /> {p.location}
                 </div>
               </div>
 
@@ -459,73 +496,84 @@ export default function Investments() {
                 </h3>
 
                 {/* Total Value (NO FORMAT CHANGE) */}
-                <div>
+                <div className="border-b border-[#F3F4F6]
+">
                   <p className="text-2xl font-bold text-[#101828]">
-                    {p.value}
+                    ${p.value}
                   </p>
-                  <p className="text-sm text-[#6A7282]">
+                  <p className="text-sm text-[#6A7282]  pb-4">
                     Total property value
                   </p>
                 </div>
 
                 {/* Token price & appreciation */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#EFF6FF] rounded-xl p-3">
-                    <p className="text-xs text-[#4A5565] mb-1">
-                      TOKEN PRICE
+                  <div className="bg-gradient-to-br from-[#F5F8FF] to-[#E8F1FF] rounded-xl p-3">
+                    <p className="flex items-center gap-1 font-medium  mb-1">
+                      <AiTwotoneCheckCircle className="text-lg text-[#2460F5]" />
+                      <span className="text-[#4A5565] text-xs">TOKEN PRICE</span>
                     </p>
-                    <p className="text-lg font-semibold text-[#2563EB]">
-                      {p.tokenPrice}
+                    <p className="text-2xl font-semibold text-[#2460F5]">
+                      ${p.tokenPrice}
                     </p>
                   </div>
 
-                  <div className="bg-[#ECFDF3] rounded-xl p-3">
-                    <p className="text-xs text-[#4A5565] mb-1">
-                      APPRECIATION
+                  <div className="bg-gradient-to-br from-[#F5F8FF] to-[#E8F1FF] rounded-xl p-3">
+                    <p className="flex items-center gap-1  mb-1">
+                      <IoTrendingUpOutline className="text-lg font-medium  text-[#00A63E]" />
+                      <span className="text-[#4A5565] font-medium  text-xs">APPRECIATION</span>
                     </p>
-                    <p className="text-lg font-semibold text-[#16A34A]">
+                    <p className="text-2xl font-semibold text-[#00A63E]">
                       {p.growth}
                     </p>
                   </div>
                 </div>
 
                 {/* STATS (sirf available data) */}
-                <div className="space-y-2 text-sm">
+                <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-[#6A7282]">Available Tokens</span>
-                    <span className="font-medium text-blue-600">
-                      {p.slots}
+                    <span className="text-[#4A5565] text-sm font-medium">Min. Investment</span>
+                    <span className="font-medium text-sm text-[#101828]">
+                      ${p.mininvest}
                     </span>
                   </div>
 
                   <div className="flex justify-between">
-                    <span className="text-[#6A7282]">Progress</span>
-                    <span className="font-medium text-[#101828]">
-                      {p.progress}
+                    <span className="text-[#4A5565] text-sm font-medium">Available Tokens</span>
+                    <span className="font-medium text-sm text-[#155DFC]">
+                      {p.avaitoken}
                     </span>
                   </div>
 
                   <div className="flex justify-between">
-                    <span className="text-[#6A7282]">Area</span>
-                    <span className="font-medium text-[#101828]">
-                      {p.area}
+                    <span className="text-[#4A5565] text-sm font-medium">Token Holders</span>
+                    <span className="inline-flex items-center gap-1 ">
+                      <FiUsers className="text-base font-SemiBold text-[#6A7282]" />
+                      <span className="font-medium text-sm text-[#101828]">{p.tokenHolders}</span>
                     </span>
                   </div>
 
-                  <div className="flex justify-between">
-                    <span className="text-[#6A7282]">Risk</span>
-                    <span className="font-medium text-[#101828]">
-                      {p.risk}
+                  <div className="flex text-[#4A5565] justify-between text-sm font-medium">
+                    <span className="text-[#6A7282]">24h Volume</span>
+                    <span className="inline-flex items-center gap-1 ">
+                      <IoAnalyticsOutline className="text-base font-SemiBold text-[#6A7282]" />
+                      <span className="font-medium text-sm  text-[#101828]">${p.volume}</span>
                     </span>
                   </div>
                 </div>
 
                 {/* CTA */}
                 <div className="flex gap-3 pt-2">
-                  <button className="flex-1 border border-[#101828] text-[#000] rounded-full py-2 font-medium">
-                    View Details
+                  <button
+                    onClick={() => navigate(`/user/investments/tokenized/${p.id}`)}
+                    className="flex-1 border border-[#101828] text-[#101828] text-md rounded-full py-2 font-medium"
+                  >
+                    View Plan
                   </button>
-                  <button className="flex-1 bg-gradient-to-r from-[#3B5BFF] to-[#3B1DDA] text-white rounded-full py-2 font-medium shadow-md">
+                  {/* <button className="flex-1 border border-[#101828] text-[#101828] text-md rounded-full py-2 font-medium">
+                    View Details
+                  </button> */}
+                  <button className="flex-1 bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] shadow-[0px_4px_6px_-4px_#1B10FA4D,0px_10px_15px_-3px_#2310FA4D] text-white px-6 rounded-full py-2 font-medium ">
                     Buy Tokens
                   </button>
                 </div>
@@ -539,31 +587,33 @@ export default function Investments() {
           return (
             <div
               key={p.id}
-              className="bg-white rounded-2xl shadow border border-[#E5E7EB] overflow-hidden"
+              className="bg-[#FFFFFF] rounded-2xl shadow border border-[#E5E7EB] overflow-hidden"
             >
               {/* IMAGE */}
               <div className="relative">
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="h-[220px] w-full object-cover"
+                  className="h-[224px] w-full object-cover"
                 />
 
                 {/* BADGES */}
-                <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
-                  Under Construction
+                <span className="absolute top-3 left-3 flex items-center gap-1 bg-[#FF6900] text-white text-xs px-3 py-1 rounded-full">
+                  <FaRegClock />
+                  <span>{p.construction}</span>
                 </span>
 
-                <span className="absolute top-3 right-3 bg-white text-[#101828] text-xs px-3 py-1 rounded-full">
+
+                <span className="absolute top-3 right-3 bg-[#FFFFFFF2] text-[#101828] text-xs font-Medium px-3 py-1 rounded-full">
                   {p.risk}
                 </span>
 
                 {/* TITLE OVER IMAGE */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
-                  <h3 className="text-white font-semibold text-lg">
+                  <h3 className="text-white font-semibold text-xl">
                     {p.title}
                   </h3>
-                  <p className="text-white/90 text-sm">{p.location}</p>
+                  <p className="text-[#4A5565] text-xs">{p.location}</p>
                 </div>
               </div>
 
@@ -571,28 +621,32 @@ export default function Investments() {
               <div className="p-5 space-y-5">
 
                 {/* CONSTRUCTION PROGRESS */}
-                <div className="bg-[#FFF7ED] rounded-xl p-4">
+                <div className="bg-gradient-to-br from-[#FFF7ED] to-[#FFFBEB] border border-[#FFEDD4] rounded-xl p-4">
                   <div className="flex justify-between items-center mb-1">
                     <div>
                       <p className="text-sm font-medium text-[#101828]">
                         Construction Progress
                       </p>
-                      <p className="text-xs text-[#6A7282]">
-                        Foundation Work
+                      <p className="text-xs text-[#4A5565]">
+                        {p.constructionprogress}
                       </p>
                     </div>
-                    <p className="text-orange-600 font-bold text-lg">
-                      25%
+                    <p className="text-[#F54900] font-bold text-2xl">
+                      {p.constructionPercent}%
                     </p>
                   </div>
 
-                  <div className="h-2 bg-orange-100 rounded-full mt-2">
-                    <div className="h-2 bg-orange-500 rounded-full w-[25%]" />
-                  </div>
+                  <div className="h-2.5 bg-[#FFFFFF] border border-[#FFEDD4] rounded-full mt-2 overflow-hidden">
+                  <div
+                    className="h-2.5 bg-gradient-to-r from-[#FF6900] to-[#FE9A00] rounded-full transition-all duration-500"
+                    style={{ width: `${p.constructionPercent}%` }}
+                  />
+                </div>
 
-                  <div className="flex justify-between text-xs text-[#6A7282] mt-2">
-                    <span>Started: Jun 2025</span>
-                    <span>Expected: Jan 2027</span>
+
+                  <div className="flex justify-between font-normal text-xs text-[#4A5565] mt-2">
+                    <span>Started: {p.started}</span>
+                    <span>Expected: {p.Expected}</span>
                   </div>
                 </div>
 
@@ -600,32 +654,34 @@ export default function Investments() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className="text-sm text-[#6A7282]">Monthly Income</p>
-                    <p className="text-green-600 font-semibold text-lg">
-                      4.5%
+                    <p className="text-[#00A63E] font-semibold text-lg">
+                      {p.monincome}% 
                     </p>
                   </div>
                   <div>
                     <p className="text-sm text-[#6A7282]">Min. Investment</p>
                     <p className="font-semibold text-lg text-[#101828]">
-                      {p.tokenPrice}
+                      ${p.tokenPrice}
                     </p>
                   </div>
                 </div>
 
                 {/* FUNDING PROGRESS */}
                 <div>
-                  <div className="flex justify-between text-sm text-[#6A7282] mb-1">
+                  <div className="flex justify-between text-sm font-normal text-[#4A5565] mb-1">
                     <span>Funding Progress</span>
-                    <span>25.0%</span>
+                    <span>{p.fundingpro}%</span>
                   </div>
 
-                  <div className="h-2 bg-gray-200 rounded-full">
-                    <div className="h-2 bg-purple-600 rounded-full w-[25%]" />
+                  <div className="h-2 bg-[#E5E7EB] rounded-full">
+                    <div className="h-2 bg-gradient-to-r from-[#2B7FFF] to-[#9810FA] rounded-full " 
+                      style={{ width: `${Math.min(p.fundingpro, 100)}%` }}
+                    />
                   </div>
 
                   <div className="flex justify-between text-xs text-[#6A7282] mt-1">
-                    <span>$0.95M raised</span>
-                    <span>98 investors</span>
+                    <span>${p.raised} raised</span>
+                    <span>{p.investors} investors</span>
                   </div>
                 </div>
 
@@ -647,23 +703,34 @@ export default function Investments() {
 
                 {/* DURATION / EXIT */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#F0FDF4] rounded-xl p-3">
-                    <p className="text-xs text-[#6A7282]">Duration</p>
-                    <p className="font-semibold text-green-600">
-                      20 months
-                    </p>
+                  <div className="bg-[#F0FDF4] rounded-xl p-3 flex items-center gap-3">
+                    <div className="text-green-600 text-xl">
+                      <IoTrendingUpOutline />
+                    </div>
+                    <div className="flex flex-col">
+                      <p className="text-xs font-medium font- text-[#4A5565]">Duration</p>
+                      <p className="font-semibold text-[#008236] text-sm">
+                        {p.duration}
+                      </p>
+                    </div>
                   </div>
-                  <div className="bg-[#EFF6FF] rounded-xl p-3">
-                    <p className="text-xs text-[#6A7282]">Exit Option</p>
-                    <p className="font-semibold text-blue-600">
-                      Available
-                    </p>
+                  <div className="bg-[#F0FDF4] rounded-xl p-3 flex items-center gap-3">
+                   <div className="text-[#155DFC] text-xl">
+                      <FaRegCircleCheck />
+                    </div>
+                    <div className="flex flex-col">
+                      <p className="text-xs font-medium text-[#4A5565]">Exit Option</p>
+                      <p className="font-semibold text-sm text-[#1447E6]">
+                        {p.exit}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 {/* CTA */}
-                <button className="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold">
-                  View Progress & Invest →
+                <button className="w-full py-3 rounded-xl bg-gradient-to-r from-[#FF6900] to-[#E17100] hover:from-[#E17100] hover:to-[#C95F00] transition-all duration-300 text-white text-md font-Medium flex items-center justify-center gap-2">
+                  View Progress & Invest 
+                  <FiArrowUpRight className="text-lg" />
                 </button>
               </div>
             </div>
