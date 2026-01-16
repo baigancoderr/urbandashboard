@@ -18,6 +18,8 @@ import LevelIncomeReport from '../User/Pages/LevelIncomeReport';
 import LavelRewards from '../User/Pages/LavelRewards';
 import Support from '../User/Pages/Support';
 import Test from '../User/Pages/Test';
+import ReadymadeDetails from '../User/Pages/InvestmentDetailsPages/ReadymadeDetails';
+
 
 // Lazy-loaded pages
 const Dashboard = lazy(() => import('../User/Pages/Dashboard'));
@@ -326,6 +328,16 @@ const UserRoutes = () => {
                   </Suspense>
                 }
               />
+{/* user routes addes by gouri  */}
+<Route
+  path="investments/readymade/:id"
+  element={
+    <Suspense fallback={<UserLoader />}>
+      <ReadymadeDetails />
+    </Suspense>
+  }
+/>
+
             </Route>
           </Route>
         </Route>

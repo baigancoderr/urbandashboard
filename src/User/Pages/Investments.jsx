@@ -8,6 +8,8 @@ import one from '../../assets/userImages/images/invest plan/1.png'
 import two from '../../assets/userImages/images/invest plan/2.jpg'
 import three from '../../assets/userImages/images/invest plan/1.png'
 
+
+import { useNavigate } from "react-router-dom";
 /* ================= TABS ================= */
 
 const TABS = [
@@ -179,6 +181,8 @@ const PROPERTIES = [
 ];
 
 export default function Investments() {
+
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("readymade");
 
   const activeStats = STATS_BY_TAB[activeTab] || [];
@@ -404,10 +408,18 @@ export default function Investments() {
                   </div>
 
                   {/* ================= CTA ================= */}
-                  <button className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] text-white text-md font-Medium flex items-center justify-center gap-2">
+                  {/* <button className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] text-white text-md font-Medium flex items-center justify-center gap-2">
                     View Details & Book Slot
                     <FiArrowUpRight className="text-lg" />
-                  </button>
+                  </button> */}
+
+      <button
+  onClick={() => navigate(`/user/investments/readymade/${p.id}`)}
+  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#2460F5] to-[#3B1DDA] text-white"
+>
+  View Details & Book Slot
+</button>
+
 
                 </div>
               </div>
