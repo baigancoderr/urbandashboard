@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
+import { jwtDecode } from 'jwt-decode'; // Named import
 
 // Layout (static import, NOT lazy)
 import UserLayout from '../User/Layout/UserLayout';
@@ -47,14 +48,31 @@ const Analytics = lazy(() => import('../User/Pages/Analytics'));
 const History = lazy(() => import('../User/Pages/History'));
 const Profits = lazy(() => import('../User/Pages/Profits'));
 
-// ProtectedRoute component
+// ProtectedRoute component with expiration check
 const ProtectedRoute = () => {
   const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
-  // const token =  true;
-  if (token) {
-    return <Outlet />;
+
+  if (!token) {
+    return <Navigate to="/user/login" replace />;
   }
-  return <Navigate to="/user/login" replace />;
+
+  // Check if token is expired (assuming JWT)
+  try {
+    const decoded = jwtDecode(token);
+    if (decoded.exp * 1000 < Date.now()) {
+      // Token expired: remove it and redirect to login
+      localStorage.removeItem('authToken');
+      sessionStorage.removeItem('authToken');
+      return <Navigate to="/user/login" replace />;
+    }
+  } catch (error) {
+    // Invalid token: remove it and redirect
+    localStorage.removeItem('authToken');
+    sessionStorage.removeItem('authToken');
+    return <Navigate to="/user/login" replace />;
+  }
+
+  return <Outlet />;
 };
 
 const UserRoutes = () => {
