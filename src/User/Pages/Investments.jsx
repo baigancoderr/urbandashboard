@@ -8,8 +8,6 @@ import one from '../../assets/userImages/images/invest plan/1.png'
 import two from '../../assets/userImages/images/invest plan/2.jpg'
 import three from '../../assets/userImages/images/invest plan/1.png'
 
-
-import { useNavigate } from "react-router-dom";
 /* ================= TABS ================= */
 
 const TABS = [
@@ -210,7 +208,6 @@ const PROPERTIES = [
 
 export default function Investments() {
 
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("readymade");
 
   const activeStats = STATS_BY_TAB[activeTab] || [];
